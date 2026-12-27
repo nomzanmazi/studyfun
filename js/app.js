@@ -122,6 +122,7 @@ const adventureOptions=document.getElementById("adventureOptions");
 const adventureFeedback=document.getElementById("adventureFeedback");
 function openAdventure(name){
  activeAdventure=adventureSets[name];if(!activeAdventure)return;
+ activeAdventureKey=name;
  adventureIndex=0;adventureScore=0;adventureTitle.textContent=activeAdventure.title;
  adventureIntro.textContent=activeAdventure.intro;adventureModal.classList.add("open");
  renderAdventureMission();document.getElementById("closeAdventure").focus();
