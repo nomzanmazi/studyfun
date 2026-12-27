@@ -1,226 +1,59 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-ZA">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fffaf2">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffd84d'/%3E%3Cpath d='M16 5l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z' fill='%237656d6'/%3E%3C/svg%3E">
-  <title>StudyFun | Fun Learning Adventures for Kids Ages 6–12</title>
-  <meta name="description" content="Explore free, playful learning adventures for children aged 6–12. Discover maths, science, geography, nature, creativity and problem-solving with StudyFun.">
-  <meta name="application-name" content="StudyFun">
-  <meta name="robots" content="index,follow">
-  <link rel="canonical" href="https://nomzanmazi.github.io/studyfun-github.io/">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="en_ZA">
-  <meta property="og:site_name" content="StudyFun">
-  <meta property="og:title" content="StudyFun | Fun Learning Adventures for Kids Ages 6–12">
-  <meta property="og:description" content="Explore playful learning worlds, quizzes and discovery challenges for curious young minds.">
-  <meta property="og:url" content="https://nomzanmazi.github.io/studyfun-github.io/">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="StudyFun | Fun Learning Adventures for Kids Ages 6–12">
-  <meta name="twitter:description" content="Play, explore and learn through six colourful adventure worlds.">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17143b">
+<title>StudyFun — Big adventures. Brilliant learning!</title>
+<meta name="description" content="Free, playful learning adventures for children aged 6–12. Explore maths, words, science, South Africa, creativity and life skills.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23ffcf38'/%3E%3Cpath d='M20 5l4.5 10 11 1-8 7.5 2.5 11L20 29l-10 5.5 2.5-11-8-7.5 11-1z' fill='%237b4dff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#subjects">Skip to learning content</a>
-  <header class="site-header">
-    <nav class="container nav" aria-label="Main navigation">
-      <a class="brand" href="#top" aria-label="StudyFun home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32"><path d="M16 3 20 12l9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#fff"/></svg>
-        </span>
-        StudyFun
-      </a>
-      <div class="nav-links" id="navLinks">
-        <a href="#subjects">Subjects</a>
-        <a href="#games">Games</a>
-        <a href="#progress">My progress</a>
-        <a href="#parents">Parents &amp; teachers</a>
-        <a href="#challenge">Challenges</a>
-        <a href="#about">About</a>
-      </div>
-      <div class="nav-actions">
-        <div class="streak" title="Learning streak"><span>🔥</span> <b id="streakCount">7</b> day streak</div>
-        <button class="profile" aria-label="Open profile">A</button>
-        <button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
-    </nav>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow"><i class="eyebrow-dot"></i> Ready to explore?</div>
-          <h1>Learning is <span class="highlight">an adventure</span></h1>
-          <p class="hero-copy">Discover exciting games, brain teasers and challenges designed to make every study session feel like play.</p>
-          <div class="hero-actions">
-            <button class="primary-button" id="startLearning">Start learning <span>→</span></button>
-            <button class="secondary-button" id="exploreGames">Explore games</button>
-          </div>
-        </div>
-        <div class="hero-art" aria-label="Meet the StudyFun learning crew">
-          <div class="hero-card"></div>
-          <div class="planet"></div>
-          <div class="float-card math"><strong>12</strong></div>
-          <div class="float-card star">
-            <svg viewBox="0 0 24 24"><path d="m12 2.5 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.5 6.3-.9z"/></svg>
-          </div>
-          <span class="spark one">✦</span><span class="spark two">✦</span>
-          <div class="mascot-squad">
-            <button class="mascot mascot-fox" data-mascot="fox" aria-label="Meet Zuri the fox" aria-pressed="true"><span>🦊</span><small>Zuri</small></button>
-            <button class="mascot mascot-lion" data-mascot="lion" aria-label="Meet Leo the lion" aria-pressed="false"><span>🦁</span><small>Leo</small></button>
-            <button class="mascot mascot-panda" data-mascot="panda" aria-label="Meet Pippa the panda" aria-pressed="false"><span>🐼</span><small>Pippa</small></button>
-          </div>
-          <div class="mascot-speech" id="mascotSpeech" aria-live="polite">Hi, explorer! Ready for an awesome adventure?</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="categories" id="subjects">
-      <div class="container">
-        <div class="section-heading">
-          <div><h2>Pick a subject</h2><p>What will you discover today?</p></div>
-          <a class="view-all" href="#games">View all →</a>
-        </div>
-        <div class="category-grid">
-          <a class="category-card" data-category="math" href="#challenge">
-            <div class="category-icon">➗</div><h3>Mathematics</h3><p>Numbers &amp; logic</p><span class="category-arrow">→</span>
-          </a>
-          <a class="category-card" data-category="science" href="#challenge">
-            <div class="category-icon">🔬</div><h3>Science</h3><p>Explore &amp; discover</p><span class="category-arrow">→</span>
-          </a>
-          <a class="category-card" data-category="english" href="#challenge">
-            <div class="category-icon">A</div><h3>English</h3><p>Words &amp; stories</p><span class="category-arrow">→</span>
-          </a>
-          <a class="category-card" data-category="creative" href="#games">
-            <div class="category-icon">🎨</div><h3>Creative</h3><p>Make &amp; imagine</p><span class="category-arrow">→</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="challenge-section" id="challenge">
-      <div class="container">
-        <div class="challenge-card">
-          <div>
-            <span class="challenge-label">Challenge of the day</span>
-            <h2>Quick Quiz<br>Adventure</h2>
-            <p>15 questions. Three stages of challenge. Can you beat your best score?</p>
-            <button class="primary-button" id="openQuiz">Take the challenge <span>→</span></button>
-          </div>
-          <div class="quiz-preview" aria-hidden="true">
-            <div class="quiz-top"><b>Science quiz</b><div class="quiz-progress"><i></i></div><span>2 / 15</span></div>
-            <div class="quiz-question">Which planet is known as the Red Planet?</div>
-            <div class="answer-row"><button>Venus</button><button>Mars</button><button>Jupiter</button></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <section class="progress-section" id="progress">
-      <div class="container">
-        <div class="section-heading"><div><h2>My learning progress</h2><p>Your progress stays on this device.</p></div></div>
-        <div class="progress-layout">
-          <div class="progress-settings">
-            <label for="learnerAge">Learner age</label>
-            <select id="learnerAge"><option value="">Choose age</option><option value="6">6 years</option><option value="7">7 years</option><option value="8">8 years</option><option value="9">9 years</option><option value="10">10 years</option><option value="11">11 years</option><option value="12">12 years</option></select>
-            <label for="learningLanguage">Language preference</label>
-            <select id="learningLanguage">
-              <option value="en">English</option><option value="af">Afrikaans</option><option value="nr">isiNdebele</option><option value="xh">isiXhosa</option><option value="zu">isiZulu</option><option value="nso">Sepedi (Sesotho sa Leboa)</option><option value="st">Sesotho</option><option value="tn">Setswana</option><option value="ss">siSwati</option><option value="ve">Tshivenda</option><option value="ts">Xitsonga</option>
-            </select>
-            <p class="language-note">Language selection saves your preference only. Learning activities are currently available in English; translations will be added later.</p>
-          </div>
-          <div class="progress-stats">
-            <div class="progress-stat"><span class="progress-number" id="progressWorlds">0</span><span>Worlds explored</span></div>
-            <div class="progress-stat"><span class="progress-number" id="progressStars">0</span><span>Stars earned</span></div>
-          </div>
-        </div>
-        <div class="achievement-panel"><h3>My achievements</h3><div id="achievementList" class="achievement-list"><span class="achievement locked">🌱 First Explorer</span><span class="achievement locked">🧭 World Traveller</span><span class="achievement locked">🏆 Six-World Champion</span></div></div>
-      </div>
-    </section>
-
-    <section class="parent-section" id="parents">
-      <div class="container">
-        <div class="section-heading"><div><h2>Parents &amp; teachers</h2><p>Helping every young learner grow with confidence.</p></div></div>
-        <div class="parent-grid">
-          <article class="parent-card parent-home"><div class="parent-icon">🏡</div><h3>Learning at home</h3><p>Keep sessions short, celebrate effort and let children explain what they discovered. A little practice each day builds confidence.</p><ul><li>Try one adventure at a time.</li><li>Ask children to explain their answers.</li><li>Celebrate trying, not just perfect scores.</li></ul></article>
-          <article class="parent-card parent-school"><div class="parent-icon">🎓</div><h3>For classrooms</h3><p>Use the worlds as conversation starters, warm-up activities or small-group challenges. Invite learners to discuss how they solved each clue.</p><ul><li>Work together in pairs or groups.</li><li>Connect questions to real-life examples.</li><li>Let learners take turns leading.</li></ul></article>
-          <article class="parent-card parent-safe"><div class="parent-icon">🛡️</div><h3>Safe learning</h3><p>StudyFun is designed for learning without public child profiles or chat features.</p><ul><li>No learner account is required.</li><li>Preferences and progress stay in this browser on this device.</li><li>There is no public messaging or child-to-child chat.</li></ul></article>
-        </div>
-        <p class="parent-note"><strong>Privacy note:</strong> This version stores age, language preference and learning progress locally in the browser. Clearing browser data may erase that progress. Do not enter a child's full name, address, school or other private details.</p>
-      </div>
-    </section>
-    <section class="games" id="games">
-      <div class="container">
-        <div class="section-heading">
-          <div><h2>Popular adventures</h2><p>Jump into something fun</p></div>
-        </div>
-        <div class="game-grid">
-          <article class="game-card">
-            <div class="game-art"><span>🧮</span></div>
-            <div class="game-body"><div class="game-meta"><span class="pill">Math</span><span class="pill">15 questions</span></div><h3>Number Ninja</h3><p>Slice through sums and become a number master.</p><button class="game-launch" data-quickgame>Play maths quiz <span>→</span></button></div>
-          </article>
-          <article class="game-card">
-            <div class="game-art"><span>🔭</span></div>
-            <div class="game-body"><div class="game-meta"><span class="pill">Science</span><span class="pill">15 questions</span></div><h3>Space Explorer</h3><p>Travel the solar system and test your space smarts.</p><button class="game-launch" data-quickgame>Play science quiz <span>→</span></button></div>
-          </article>
-          <article class="game-card">
-            <div class="game-art"><span>📚</span></div>
-            <div class="game-body"><div class="game-meta"><span class="pill">English</span><span class="pill">15 questions</span></div><h3>Word Wizard</h3><p>Cast spells with synonyms, riddles and wordplay.</p><button class="game-launch" data-quickgame>Play word quiz <span>→</span></button></div>
-          </article>
-
-          <article class="game-card adventure-card">
-            <div class="game-art pirate-art"><span>🏴‍☠️</span></div>
-            <div class="game-body"><div class="game-meta"><span class="pill">Maths &amp; puzzles</span><span class="pill">12 missions</span></div><h3>Pirate Island</h3><p>Crack number clues, solve treasure puzzles and find the hidden chest.</p><button class="game-launch" data-adventure="pirate">Explore Pirate Island <span>→</span></button></div>
-          </article>
-          <article class="game-card adventure-card">
-            <div class="game-art space-art"><span>🚀</span></div>
-            <div class="game-body"><div class="game-meta"><span class="pill">Science &amp; geography</span><span class="pill">12 missions</span></div><h3>Space Explorers</h3><p>Travel through space, discover planets and explore our amazing world.</p><button class="game-launch" data-adventure="space">Launch Space Explorer <span>→</span></button></div>
-          </article>
-
-          <article class="game-card adventure-card"><div class="game-art hero-world-art"><span>🦸</span></div><div class="game-body"><div class="game-meta"><span class="pill">Confidence &amp; teamwork</span><span class="pill">12 missions</span></div><h3>Superhero Academy</h3><p>Build courage, kindness and clever problem-solving powers.</p><button class="game-launch" data-adventure="superhero">Enter the academy <span>→</span></button></div></article>
-          <article class="game-card adventure-card"><div class="game-art ocean-art"><span>🐬</span></div><div class="game-body"><div class="game-meta"><span class="pill">Ocean science</span><span class="pill">12 missions</span></div><h3>Underwater Kingdom</h3><p>Dive into ocean habitats and discover how to protect sea life.</p><button class="game-launch" data-adventure="ocean">Dive underwater <span>→</span></button></div></article>
-          <article class="game-card adventure-card"><div class="game-art robot-art"><span>🤖</span></div><div class="game-body"><div class="game-meta"><span class="pill">Technology &amp; coding</span><span class="pill">12 missions</span></div><h3>Robot &amp; Technology City</h3><p>Meet helpful robots and explore the basics of coding and machines.</p><button class="game-launch" data-adventure="robot">Visit Robot City <span>→</span></button></div></article>
-          <article class="game-card adventure-card"><div class="game-art nature-art"><span>🦒</span></div><div class="game-body"><div class="game-meta"><span class="pill">Wildlife &amp; nature</span><span class="pill">12 missions</span></div><h3>Nature &amp; Discovery</h3><p>Explore animals, plants, weather and the wonderful natural world.</p><button class="game-launch" data-adventure="nature">Explore nature <span>→</span></button></div></article>
-
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer" id="about">
-    <div class="container footer-inner">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3 20 12l9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#fff"/></svg></span>StudyFun</a>
-      <p>© 2026 StudyFun. Learn, play and grow.</p>
-      <div class="footer-links"><a href="#subjects">Subjects</a><a href="#games">Games</a></div>
-    </div>
-  </footer>
-
-  <div class="modal-backdrop" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
-    <div class="modal">
-      <div class="modal-head"><h2 id="quizTitle">Daily quiz</h2><button class="close-modal" id="closeQuiz" aria-label="Close quiz">×</button></div>
-      <div class="modal-progress"><i id="modalProgress"></i></div>
-      <h3 id="questionText"></h3>
-      <div id="options"></div>
-    </div>
-  </div>
-
-
-  <div class="modal-backdrop" id="adventureModal" role="dialog" aria-modal="true" aria-labelledby="adventureTitle">
-    <div class="modal adventure-modal">
-      <div class="modal-head"><h2 id="adventureTitle">Adventure</h2><button class="close-modal" id="closeAdventure" aria-label="Close adventure">×</button></div>
-      <p class="adventure-intro" id="adventureIntro"></p>
-      <div class="modal-progress"><i id="adventureProgress"></i></div>
-      <p class="adventure-topic" id="adventureTopic"></p>
-      <h3 id="adventureQuestion"></h3>
-      <div id="adventureOptions"></div>
-      <p class="adventure-feedback" id="adventureFeedback" aria-live="polite"></p>
-    </div>
-  </div>
-  <script src="js/app.js?v=arcade20261227" defer></script>
-</body>
-</html>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="topbar">
+ <a class="brand" href="#" aria-label="StudyFun home"><span class="brand-icon">✦</span><span>study<span>fun</span><small>LEARN • PLAY • SHINE</small></span></a>
+ <nav class="top-nav"><a href="#worlds">Explore</a><a href="#how">How to play</a><button class="parent-link" id="parentOpen">For grown-ups ↗</button></nav>
+ <div class="top-actions"><div class="streak"><span>🔥</span><b id="streakCount">0</b><small>day streak</small></div><button class="avatar-button" id="profileOpen" aria-label="Your profile">🦊</button></div>
+</header>
+<main>
+<section class="hero wrap">
+ <div class="hero-copy"><div class="eyebrow"><span class="sparkle">✦</span> YOUR NEXT BIG ADVENTURE STARTS HERE</div>
+  <h1>Big adventures.<br><span>Brilliant learning!</span></h1>
+  <p>Explore magical worlds, solve clever challenges and collect rewards while you learn something new every day.</p>
+  <div class="hero-buttons"><a class="primary-button" href="#worlds">Explore learning worlds <span>➜</span></a><button class="secondary-button" id="continueBtn">▶ Continue adventure</button></div>
+  <div class="hero-proof"><span>⭐</span><span>🎮</span><span>🚀</span><small>Made for curious minds aged 6–12</small></div>
+ </div>
+ <div class="hero-art" aria-label="StudyFun adventure characters">
+  <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-sun">✦</div>
+  <div class="hero-planet">🌈</div><div class="hero-character fox">🦊</div><div class="hero-character owl">🦉</div><div class="hero-character robot">🤖</div>
+  <div class="float-card card-star">⭐ <b>+25</b><small>SUPER STAR!</small></div><div class="float-card card-book">📚<small>LEVEL UP</small></div><div class="float-card card-rocket">🚀</div>
+  <div class="hero-platform"></div>
+ </div>
+</section>
+<section class="stats-strip wrap" aria-label="Your learning progress">
+ <div class="stat"><span class="stat-icon purple">🏆</span><div><b id="totalStars">0</b><small>Stars earned</small></div></div>
+ <div class="stat"><span class="stat-icon yellow">🪙</span><div><b id="totalCoins">0</b><small>Fun coins</small></div></div>
+ <div class="stat"><span class="stat-icon mint">🧩</span><div><b id="completedCount">0</b><small>Adventures done</small></div></div>
+ <div class="stat stat-progress"><div class="progress-copy"><b>Your learning journey</b><small id="progressLabel">Your story starts today!</small></div><div class="progress-track"><i id="overallProgress"></i></div></div>
+</section>
+<section class="world-section wrap" id="worlds">
+ <div class="section-heading"><div><div class="eyebrow">PICK YOUR PATH</div><h2>Choose your <span>learning world</span></h2><p>Every world is packed with discoveries, missions and surprises.</p></div><div class="world-filter"><span>SHOW ME</span><select id="ageSelect" aria-label="Choose age group"><option value="all">All ages</option><option value="6-8">Ages 6–8</option><option value="9-12">Ages 9–12</option></select></div></div>
+ <div class="world-grid" id="worldGrid">
+  <article class="world-card math-card" data-world="math" data-age="all"><div class="card-top"><span class="world-tag">LOGIC • NUMBERS</span><span class="card-level">🌟 3 levels</span></div><div class="world-emoji">🧙‍♂️<span class="world-orb">➕</span></div><h3>Maths Kingdom</h3><p>Crack number codes, conquer puzzles and become a maths master.</p><div class="card-bottom"><span>15 missions</span><button data-open="math">Explore world <b>➜</b></button></div></article>
+  <article class="world-card words-card" data-world="words" data-age="all"><div class="card-top"><span class="world-tag">READ • SPELL • CREATE</span><span class="card-level">🌟 3 levels</span></div><div class="world-emoji">🦉<span class="world-orb">🔤</span></div><h3>Word Adventure</h3><p>Discover new words, solve spelling mysteries and tell amazing stories.</p><div class="card-bottom"><span>15 missions</span><button data-open="words">Explore world <b>➜</b></button></div></article>
+  <article class="world-card science-card" data-world="science" data-age="all"><div class="card-top"><span class="world-tag">ASK • TEST • DISCOVER</span><span class="card-level">🌟 3 levels</span></div><div class="world-emoji">👩‍🔬<span class="world-orb">🧪</span></div><h3>Science Lab</h3><p>Explore space, nature and the amazing science all around you.</p><div class="card-bottom"><span>15 missions</span><button data-open="science">Explore world <b>➜</b></button></div></article>
+  <article class="world-card sa-card" data-world="southafrica" data-age="all"><div class="card-top"><span class="world-tag">OUR HOME • OUR WORLD</span><span class="card-level">🌟 3 levels</span></div><div class="world-emoji">🦁<span class="world-orb">🇿🇦</span></div><h3>South Africa Explorer</h3><p>Meet our wildlife, explore places and discover our wonderful home.</p><div class="card-bottom"><span>15 missions</span><button data-open="southafrica">Explore world <b>➜</b></button></div></article>
+  <article class="world-card creative-card" data-world="creative" data-age="all"><div class="card-top"><span class="world-tag">IMAGINE • BUILD • SOLVE</span><span class="card-level">🌟 3 levels</span></div><div class="world-emoji">🦄<span class="world-orb">🎨</span></div><h3>Creativity Studio</h3><p>Stretch your imagination with patterns, puzzles and clever ideas.</p><div class="card-bottom"><span>15 missions</span><button data-open="creative">Explore world <b>➜</b></button></div></article>
+  <article class="world-card life-card" data-world="life" data-age="all"><div class="card-top"><span class="world-tag">GROW • CARE • SHINE</span><span class="card-level">🌟 3 levels</span></div><div class="world-emoji">🦸<span class="world-orb">💛</span></div><h3>Life & Confidence</h3><p>Build confidence, practise kindness and learn everyday super-skills.</p><div class="card-bottom"><span>15 missions</span><button data-open="life">Explore world <b>➜</b></button></div></article>
+ </div>
+</section>
+<section class="daily-section wrap" id="how"><div class="daily-banner"><div class="daily-graphic">🎁<span>✨</span></div><div><div class="eyebrow">A LITTLE CHALLENGE EVERY DAY</div><h2>Your daily brain boost</h2><p>Try a quick challenge, earn bonus coins and keep your learning streak growing.</p></div><button class="daily-button" id="dailyBtn">Play today's challenge <span>➜</span></button></div></section>
+<section class="how-section wrap"><div class="section-heading centered"><div class="eyebrow">LEARN AT YOUR OWN PACE</div><h2>Every great learner starts <span>with a try</span></h2></div><div class="how-grid"><div><b class="how-number">01</b><span>🗺️</span><h3>Choose a world</h3><p>Pick a topic that makes you curious. There is always something new to explore.</p></div><div><b class="how-number">02</b><span>🧠</span><h3>Learn and play</h3><p>Read a mini lesson, then take on different kinds of interactive missions.</p></div><div><b class="how-number">03</b><span>🏅</span><h3>Earn your rewards</h3><p>Collect stars, unlock badges and watch your confidence grow.</p></div></div></section>
+</main>
+<footer class="footer"><a class="brand" href="#"><span class="brand-icon">✦</span><span>study<span>fun</span><small>LEARN • PLAY • SHINE</small></span></a><p>Big curiosity. Little victories. A whole lot of fun. 💜</p><small>StudyFun is a free learning experience. Progress is saved on this device.</small></footer>
+<div class="modal-backdrop" id="worldModal" aria-hidden="true"><section class="game-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" data-close aria-label="Close">×</button><div id="modalContent"></div></section></div>
+<div class="modal-backdrop" id="activityModal" aria-hidden="true"><section class="activity-modal" role="dialog" aria-modal="true" aria-labelledby="activityTitle"><button class="modal-close" id="activityClose" aria-label="Close">×</button><div id="activityContent"></div></section></div>
+<div class="modal-backdrop" id="parentModal" aria-hidden="true"><section class="parent-modal" role="dialog" aria-modal="true" aria-labelledby="parentTitle"><button class="modal-close" data-close>×</button><div id="parentContent"></div></section></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/app.js"></script>
+</body></html>
