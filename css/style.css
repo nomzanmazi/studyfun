@@ -396,3 +396,11 @@ h1 .highlight{color:#7a35ed}
 @keyframes speech-pop{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
 @media(max-width:600px){.mascot{min-width:68px;padding:6px 8px}.mascot span{font-size:34px}.mascot-speech{bottom:94px;font-size:11px}.hero-art{min-height:370px}}
 @media(prefers-reduced-motion:reduce){.mascot,.game-art span,.planet,.hero-card,.float-card,.brand-mark{animation:none!important}}
+
+@keyframes card-enter{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.category-card,.game-card{animation:card-enter .65s both}
+.category-card:nth-child(2),.game-card:nth-child(2){animation-delay:.08s}
+.category-card:nth-child(3),.game-card:nth-child(3){animation-delay:.16s}
+.category-card:nth-child(4),.game-card:nth-child(4){animation-delay:.24s}
+.game-card:nth-child(5){animation-delay:.12s}.game-card:nth-child(6){animation-delay:.2s}
+@media(prefers-reduced-motion:reduce){.category-card,.game-card{animation:none!important}}
