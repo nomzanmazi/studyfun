@@ -257,3 +257,17 @@
       .answer-row { grid-template-columns: 1fr; }
       .footer-inner { padding: 24px 0; flex-direction: column; align-items: flex-start; gap: 8px; }
     }
+
+/* Playable adventure worlds */
+.game-launch{width:100%;min-height:44px;margin-top:16px;padding:10px 14px;border:0;border-radius:12px;background:var(--purple);color:white;font-weight:900;display:flex;align-items:center;justify-content:space-between}
+.game-launch:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.pirate-art{background:linear-gradient(135deg,#ffe6b5,#f6a96b)!important}
+.space-art{background:linear-gradient(135deg,#d9d4ff,#a9dff7)!important}
+.adventure-modal{max-height:min(90vh,760px);overflow-y:auto}
+.adventure-intro{color:var(--muted);line-height:1.5;margin:10px 0}
+.adventure-topic{display:inline-block;margin:4px 0 0;padding:6px 10px;border-radius:99px;background:var(--purple-light);color:var(--purple);font-size:12px;font-weight:900}
+.adventure-feedback{min-height:28px;margin:14px 0 0;font-weight:900;color:var(--purple)}
+.adventure-result{text-align:center;padding:18px 8px 8px}
+.adventure-result .result-emoji{font-size:54px}
+.adventure-result h3{font-size:26px;margin:8px 0}
+@media(max-width:600px){.adventure-modal{padding:20px}}
