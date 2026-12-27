@@ -117,6 +117,15 @@
             <div class="game-art"><span>📚</span></div>
             <div class="game-body"><div class="game-meta"><span class="pill">English</span><span class="pill">4 min</span></div><h3>Word Wizard</h3><p>Cast spells with synonyms, riddles and wordplay.</p></div>
           </article>
+
+          <article class="game-card adventure-card">
+            <div class="game-art pirate-art"><span>🏴‍☠️</span></div>
+            <div class="game-body"><div class="game-meta"><span class="pill">Maths &amp; puzzles</span><span class="pill">5 missions</span></div><h3>Pirate Island</h3><p>Crack number clues, solve treasure puzzles and find the hidden chest.</p><button class="game-launch" data-adventure="pirate">Explore Pirate Island <span>→</span></button></div>
+          </article>
+          <article class="game-card adventure-card">
+            <div class="game-art space-art"><span>🚀</span></div>
+            <div class="game-body"><div class="game-meta"><span class="pill">Science &amp; geography</span><span class="pill">5 missions</span></div><h3>Space Explorers</h3><p>Travel through space, discover planets and explore our amazing world.</p><button class="game-launch" data-adventure="space">Launch Space Explorer <span>→</span></button></div>
+          </article>
         </div>
       </div>
     </section>
@@ -139,6 +148,18 @@
     </div>
   </div>
 
+
+  <div class="modal-backdrop" id="adventureModal" role="dialog" aria-modal="true" aria-labelledby="adventureTitle">
+    <div class="modal adventure-modal">
+      <div class="modal-head"><h2 id="adventureTitle">Adventure</h2><button class="close-modal" id="closeAdventure" aria-label="Close adventure">×</button></div>
+      <p class="adventure-intro" id="adventureIntro"></p>
+      <div class="modal-progress"><i id="adventureProgress"></i></div>
+      <p class="adventure-topic" id="adventureTopic"></p>
+      <h3 id="adventureQuestion"></h3>
+      <div id="adventureOptions"></div>
+      <p class="adventure-feedback" id="adventureFeedback" aria-live="polite"></p>
+    </div>
+  </div>
   <script src="js/app.js" defer></script>
 </body>
 </html>
