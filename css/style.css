@@ -277,3 +277,20 @@
 .ocean-art{background:linear-gradient(135deg,#c8f2f4,#7bc8ee)!important}
 .robot-art{background:linear-gradient(135deg,#dce4ff,#b5c4f6)!important}
 .nature-art{background:linear-gradient(135deg,#d8f3d2,#a6d79c)!important}
+
+/* Learner profile and on-device progress */
+.progress-section{padding:26px 0 54px}
+.progress-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.progress-settings,.progress-stats,.achievement-panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.progress-settings label{display:block;font-weight:900;margin:0 0 7px}
+.progress-settings select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:11px;padding:8px 12px;background:#fff;color:var(--ink);margin-bottom:16px}
+.language-note{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.progress-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
+.progress-stat{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:var(--muted);font-weight:800}
+.progress-number{font-size:42px;line-height:1;color:var(--purple);font-weight:900}
+.achievement-panel{margin-top:18px}
+.achievement-panel h3{margin:0 0 14px}
+.achievement-list{display:flex;flex-wrap:wrap;gap:10px}
+.achievement{padding:10px 13px;border-radius:999px;background:var(--green-light);font-size:13px;font-weight:900}
+.achievement.locked{background:#f1f1f4;color:#9296a3}
+@media(max-width:600px){.progress-layout{grid-template-columns:1fr}.progress-stats{min-height:120px}}
