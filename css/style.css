@@ -294,3 +294,16 @@
 .achievement{padding:10px 13px;border-radius:999px;background:var(--green-light);font-size:13px;font-weight:900}
 .achievement.locked{background:#f1f1f4;color:#9296a3}
 @media(max-width:600px){.progress-layout{grid-template-columns:1fr}.progress-stats{min-height:120px}}
+
+/* Parent and teacher guidance centre */
+.parent-section{padding:24px 0 58px;background:#fffdf9}
+.parent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.parent-card{border:1px solid var(--line);border-radius:22px;padding:22px;background:#fff}
+.parent-home{background:#fff4dc}.parent-school{background:#eaf5ff}.parent-safe{background:#edf7e9}
+.parent-icon{width:54px;height:54px;border-radius:16px;background:#fff;display:grid;place-items:center;font-size:28px}
+.parent-card h3{margin:14px 0 8px;font-size:20px}
+.parent-card p,.parent-card li{color:#596176;font-size:14px;line-height:1.6}
+.parent-card ul{padding-left:19px;margin:12px 0 0}
+.parent-note{margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:13px;line-height:1.6;background:#fff}
+@media(max-width:800px){.parent-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.parent-grid{grid-template-columns:1fr}}
