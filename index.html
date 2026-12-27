@@ -21,6 +21,7 @@
       <div class="nav-links" id="navLinks">
         <a href="#subjects">Subjects</a>
         <a href="#games">Games</a>
+        <a href="#progress">My progress</a>
         <a href="#challenge">Challenges</a>
         <a href="#about">About</a>
       </div>
@@ -99,6 +100,28 @@
       </div>
     </section>
 
+
+    <section class="progress-section" id="progress">
+      <div class="container">
+        <div class="section-heading"><div><h2>My learning progress</h2><p>Your progress stays on this device.</p></div></div>
+        <div class="progress-layout">
+          <div class="progress-settings">
+            <label for="learnerAge">Learner age</label>
+            <select id="learnerAge"><option value="">Choose age</option><option value="6">6 years</option><option value="7">7 years</option><option value="8">8 years</option><option value="9">9 years</option><option value="10">10 years</option><option value="11">11 years</option><option value="12">12 years</option></select>
+            <label for="learningLanguage">Language preference</label>
+            <select id="learningLanguage">
+              <option value="en">English</option><option value="af">Afrikaans</option><option value="nr">isiNdebele</option><option value="xh">isiXhosa</option><option value="zu">isiZulu</option><option value="nso">Sepedi (Sesotho sa Leboa)</option><option value="st">Sesotho</option><option value="tn">Setswana</option><option value="ss">siSwati</option><option value="ve">Tshivenda</option><option value="ts">itsonga</option>
+            </select>
+            <p class="language-note">Language selection saves your preference only. Learning activities are currently available in English; translations will be added later.</p>
+          </div>
+          <div class="progress-stats">
+            <div class="progress-stat"><span class="progress-number" id="progressWorlds">0</span><span>Worlds explored</span></div>
+            <div class="progress-stat"><span class="progress-number" id="progressStars">0</span><span>Stars earned</span></div>
+          </div>
+        </div>
+        <div class="achievement-panel"><h3>My achievements</h3><div id="achievementList" class="achievement-list"><span class="achievement locked">🌱 First Explorer</span><span class="achievement locked">🧭 World Traveller</span><span class="achievement locked">🏆 Six-World Champion</span></div></div>
+      </div>
+    </section>
     <section class="games" id="games">
       <div class="container">
         <div class="section-heading">
