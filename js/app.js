@@ -177,7 +177,7 @@ function saveAdventureProgress(){
 function showAdventureResult(){
  adventureProgress.style.width="100%";const total=activeAdventure.missions.length;
  saveAdventureProgress();
- const stars=adventureScore>=4?"⭐⭐⭐":adventureScore>=2?"⭐⭐":"⭐";
+ const earned=adventureScore>=total-1?3:adventureScore>=Math.ceil(total/2)?2:1;\n const stars="⭐".repeat(earned);
  adventureQuestion.textContent="";adventureTopic.textContent="Mission complete";adventureFeedback.textContent="";
  adventureOptions.innerHTML=`<div class="adventure-result"><div class="result-emoji">${adventureScore===total?"🏆":"🎉"}</div><h3>${stars}</h3><p>You answered <strong>${adventureScore} out of ${total}</strong> correctly!</p><p>${adventureScore===total?"Amazing explorer! You mastered every clue.":"Great effort! Every mission helps your brain grow."}</p><button class="primary-button" id="replayAdventure" style="width:100%;margin-top:12px">Play again</button></div>`;
  document.getElementById("replayAdventure").addEventListener("click",()=>{adventureIndex=0;adventureScore=0;renderAdventureMission();});
