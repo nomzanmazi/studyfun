@@ -271,3 +271,9 @@
 .adventure-result .result-emoji{font-size:54px}
 .adventure-result h3{font-size:26px;margin:8px 0}
 @media(max-width:600px){.adventure-modal{padding:20px}}
+
+/* Four more worlds in the StudyFun universe */
+.hero-world-art{background:linear-gradient(135deg,#ffe0e7,#ffc36e)!important}
+.ocean-art{background:linear-gradient(135deg,#c8f2f4,#7bc8ee)!important}
+.robot-art{background:linear-gradient(135deg,#dce4ff,#b5c4f6)!important}
+.nature-art{background:linear-gradient(135deg,#d8f3d2,#a6d79c)!important}
