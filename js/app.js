@@ -198,3 +198,19 @@ try{
 learnerAge.addEventListener("change",()=>{try{localStorage.setItem("studyfun-learner-age",learnerAge.value);}catch(error){}});
 learningLanguage.addEventListener("change",()=>{try{localStorage.setItem("studyfun-language",learningLanguage.value);}catch(error){}});
 updateProgressDisplay();
+
+
+/* Friendly character reactions: the learning crew is interactive, not decorative. */
+const mascotMessages={
+ fox:"Hi, explorer! I'm Zuri. Let's solve something clever!",
+ lion:"Roar-some work starts with courage! I'm Leo. You can do it!",
+ panda:"Hey friend! I'm Pippa. Every little step is a big win!"
+};
+document.querySelectorAll("[data-mascot]").forEach(character=>{
+ character.addEventListener("click",()=>{
+  document.querySelectorAll("[data-mascot]").forEach(item=>item.setAttribute("aria-pressed",String(item===character)));
+  const speech=document.getElementById("mascotSpeech");
+  speech.textContent=mascotMessages[character.dataset.mascot]||"Let's learn and play!";
+  speech.classList.remove("mascot-speech");void speech.offsetWidth;speech.classList.add("mascot-speech");
+ });
+});
