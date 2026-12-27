@@ -111,7 +111,7 @@ adventureSets.nature={title:"🦒 Nature & Discovery",intro:"Explore the living 
  {topic:"Plants",q:"What do most plants need to grow?",options:["Plastic and paint","Sunlight and water","Only darkness"],answer:1,explain:"Plants need sunlight, water and nutrients to grow."},
  {topic:"Conservation",q:"Why should we protect forests?",options:["They are homes for wildlife","They make litter","They stop all rain"],answer:0,explain:"Forests provide habitats for many plants and animals."}
 ]};
-let activeAdventure=null,adventureIndex=0,adventureScore=0,adventureLocked=false;
+let activeAdventure=null,activeAdventureKey="",adventureIndex=0,adventureScore=0,adventureLocked=false;
 const adventureModal=document.getElementById("adventureModal");
 const adventureTitle=document.getElementById("adventureTitle");
 const adventureIntro=document.getElementById("adventureIntro");
@@ -142,8 +142,40 @@ function chooseAdventureAnswer(index,button){
  else{button.classList.add("wrong");adventureOptions.children[mission.answer].classList.add("correct");adventureFeedback.textContent="Good try! "+mission.explain;}
  window.setTimeout(()=>{adventureIndex++;if(adventureIndex<activeAdventure.missions.length)renderAdventureMission();else showAdventureResult();},1100);
 }
+function loadLearnerProgress(){
+ try{return JSON.parse(localStorage.getItem("studyfun-learner-progress")||'{"completed":[],"bestStars":{}}');}
+ catch(error){return {completed:[],bestStars:{}};}
+}
+function saveLearnerProgress(data){
+ try{localStorage.setItem("studyfun-learner-progress",JSON.stringify(data));}catch(error){}
+}
+function updateProgressDisplay(){
+ const data=loadLearnerProgress();
+ const completed=Array.isArray(data.completed)?data.completed:[];
+ const bestStars=data.bestStars||{};
+ const stars=Object.values(bestStars).reduce((sum,value)=>sum+Number(value||0),0);
+ document.getElementById("progressWorlds").textContent=String(completed.length);
+ document.getElementById("progressStars").textContent=String(stars);
+ const achievements=[
+  {label:"🌱 First Explorer",unlocked:completed.length>=1},
+  {label:"🧭 World Traveller",unlocked:completed.length>=3},
+  {label:"🏆 Six-World Champion",unlocked:completed.length>=6}
+ ];
+ document.getElementById("achievementList").innerHTML=achievements.map(item=>`<span class="achievement ${item.unlocked?"":"locked"}">${item.label}</span>`).join("");
+}
+function saveAdventureProgress(){
+ const data=loadLearnerProgress();
+ if(!Array.isArray(data.completed))data.completed=[];
+ if(!data.bestStars)data.bestStars={};
+ if(!data.completed.includes(activeAdventureKey))data.completed.push(activeAdventureKey);
+ const total=activeAdventure.missions.length;
+ const earned=adventureScore>=total-1?3:adventureScore>=Math.ceil(total/2)?2:1;
+ data.bestStars[activeAdventureKey]=Math.max(Number(data.bestStars[activeAdventureKey]||0),earned);
+ saveLearnerProgress(data);updateProgressDisplay();
+}
 function showAdventureResult(){
  adventureProgress.style.width="100%";const total=activeAdventure.missions.length;
+ saveAdventureProgress();
  const stars=adventureScore>=4?"⭐⭐⭐":adventureScore>=2?"⭐⭐":"⭐";
  adventureQuestion.textContent="";adventureTopic.textContent="Mission complete";adventureFeedback.textContent="";
  adventureOptions.innerHTML=`<div class="adventure-result"><div class="result-emoji">${adventureScore===total?"🏆":"🎉"}</div><h3>${stars}</h3><p>You answered <strong>${adventureScore} out of ${total}</strong> correctly!</p><p>${adventureScore===total?"Amazing explorer! You mastered every clue.":"Great effort! Every mission helps your brain grow."}</p><button class="primary-button" id="replayAdventure" style="width:100%;margin-top:12px">Play again</button></div>`;
@@ -153,3 +185,14 @@ function closeAdventure(){adventureModal.classList.remove("open");}
 document.querySelectorAll("[data-adventure]").forEach(button=>button.addEventListener("click",()=>openAdventure(button.dataset.adventure)));
 document.getElementById("closeAdventure").addEventListener("click",closeAdventure);
 adventureModal.addEventListener("click",event=>{if(event.target===adventureModal)closeAdventure();});
+
+/* Save age and language preferences locally; no learner account or server is used. */
+const learnerAge=document.getElementById("learnerAge");
+const learningLanguage=document.getElementById("learningLanguage");
+try{
+ learnerAge.value=localStorage.getItem("studyfun-learner-age")||"";
+ learningLanguage.value=localStorage.getItem("studyfun-language")||"en";
+}catch(error){}
+learnerAge.addEventListener("change",()=>{try{localStorage.setItem("studyfun-learner-age",learnerAge.value);}catch(error){}});
+learningLanguage.addEventListener("change",()=>{try{localStorage.setItem("studyfun-language",learningLanguage.value);}catch(error){}});
+updateProgressDisplay();
