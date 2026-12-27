@@ -72,3 +72,63 @@
       document.getElementById("navLinks").classList.remove("mobile-open");
       document.getElementById("menuButton").setAttribute("aria-expanded", "false");
     }));
+
+/* Phase 2: playable learning adventure worlds */
+const adventureSets={
+ pirate:{title:"🏴‍☠️ Pirate Island",intro:"Ahoy, explorer! Solve five treasure clues to find the captain's golden chest.",missions:[
+ {topic:"Treasure maths",q:"You find 12 gold coins and then 8 more. How many coins do you have?",options:["18","20","22"],answer:1,explain:"12 + 8 = 20 gold coins!"},
+ {topic:"Number patterns",q:"Complete the treasure pattern: 5, 10, 15, __.",options:["18","20","25"],answer:1,explain:"We add 5 each time. The next number is 20."},
+ {topic:"Shapes",q:"A treasure map marks a triangle. How many sides does it have?",options:["3","4","5"],answer:0,explain:"A triangle has 3 sides."},
+ {topic:"Logic puzzle",q:"The key is in the box, not under it. Where should you look?",options:["Under the box","Inside the box","In the sea"],answer:1,explain:"Read the clue carefully: the key is inside the box."},
+ {topic:"Treasure sharing",q:"Share 15 gems equally between 3 pirates. How many gems each?",options:["4","5","6"],answer:1,explain:"15 divided by 3 is 5 gems each."}
+ ]},
+ space:{title:"🚀 Space Explorers",intro:"Blast off! Answer five discovery questions as you explore planets and our world.",missions:[
+ {topic:"Our solar system",q:"Which planet is famous for its beautiful rings?",options:["Saturn","Mercury","Earth"],answer:0,explain:"Saturn is famous for its bright rings."},
+ {topic:"Our planet",q:"What covers most of Earth's surface?",options:["Forests","Water","Deserts"],answer:1,explain:"Water covers about 71% of Earth's surface."},
+ {topic:"Space science",q:"What gives Earth light and warmth during the day?",options:["The Moon","The Sun","Mars"],answer:1,explain:"The Sun is our star and gives us light and warmth."},
+ {topic:"Geography",q:"What is the name of the continent where South Africa is?",options:["Asia","Africa","Europe"],answer:1,explain:"South Africa is at the southern tip of Africa."},
+ {topic:"Nature discovery",q:"Which of these is a natural satellite of Earth?",options:["The Moon","The Sun","Jupiter"],answer:0,explain:"The Moon travels around Earth."}
+ ]}
+};
+let activeAdventure=null,adventureIndex=0,adventureScore=0,adventureLocked=false;
+const adventureModal=document.getElementById("adventureModal");
+const adventureTitle=document.getElementById("adventureTitle");
+const adventureIntro=document.getElementById("adventureIntro");
+const adventureProgress=document.getElementById("adventureProgress");
+const adventureTopic=document.getElementById("adventureTopic");
+const adventureQuestion=document.getElementById("adventureQuestion");
+const adventureOptions=document.getElementById("adventureOptions");
+const adventureFeedback=document.getElementById("adventureFeedback");
+function openAdventure(name){
+ activeAdventure=adventureSets[name];if(!activeAdventure)return;
+ adventureIndex=0;adventureScore=0;adventureTitle.textContent=activeAdventure.title;
+ adventureIntro.textContent=activeAdventure.intro;adventureModal.classList.add("open");
+ renderAdventureMission();document.getElementById("closeAdventure").focus();
+}
+function renderAdventureMission(){
+ adventureLocked=false;const mission=activeAdventure.missions[adventureIndex];
+ adventureProgress.style.width=`${(adventureIndex/activeAdventure.missions.length)*100}%`;
+ adventureTopic.textContent=mission.topic;adventureQuestion.textContent=`${adventureIndex+1}. ${mission.q}`;
+ adventureFeedback.textContent="";adventureOptions.innerHTML="";
+ mission.options.forEach((answer,index)=>{
+  const button=document.createElement("button");button.className="quiz-option";button.textContent=answer;
+  button.addEventListener("click",()=>chooseAdventureAnswer(index,button));adventureOptions.appendChild(button);
+ });
+}
+function chooseAdventureAnswer(index,button){
+ if(adventureLocked)return;adventureLocked=true;const mission=activeAdventure.missions[adventureIndex];
+ if(index===mission.answer){adventureScore++;button.classList.add("correct");adventureFeedback.textContent="⭐ Brilliant! "+mission.explain;}
+ else{button.classList.add("wrong");adventureOptions.children[mission.answer].classList.add("correct");adventureFeedback.textContent="Good try! "+mission.explain;}
+ window.setTimeout(()=>{adventureIndex++;if(adventureIndex<activeAdventure.missions.length)renderAdventureMission();else showAdventureResult();},1100);
+}
+function showAdventureResult(){
+ adventureProgress.style.width="100%";const total=activeAdventure.missions.length;
+ const stars=adventureScore>=4?"⭐⭐⭐":adventureScore>=2?"⭐⭐":"⭐";
+ adventureQuestion.textContent="";adventureTopic.textContent="Mission complete";adventureFeedback.textContent="";
+ adventureOptions.innerHTML=`<div class="adventure-result"><div class="result-emoji">${adventureScore===total?"🏆":"🎉"}</div><h3>${stars}</h3><p>You answered <strong>${adventureScore} out of ${total}</strong> correctly!</p><p>${adventureScore===total?"Amazing explorer! You mastered every clue.":"Great effort! Every mission helps your brain grow."}</p><button class="primary-button" id="replayAdventure" style="width:100%;margin-top:12px">Play again</button></div>`;
+ document.getElementById("replayAdventure").addEventListener("click",()=>{adventureIndex=0;adventureScore=0;renderAdventureMission();});
+}
+function closeAdventure(){adventureModal.classList.remove("open");}
+document.querySelectorAll("[data-adventure]").forEach(button=>button.addEventListener("click",()=>openAdventure(button.dataset.adventure)));
+document.getElementById("closeAdventure").addEventListener("click",closeAdventure);
+adventureModal.addEventListener("click",event=>{if(event.target===adventureModal)closeAdventure();});
