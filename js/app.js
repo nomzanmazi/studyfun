@@ -5,6 +5,20 @@
       { q: "What do plants use to make food?", options: ["Moonlight", "Sunlight", "Sand"], answer: 1 },
       { q: "Which shape has three sides?", options: ["Square", "Circle", "Triangle"], answer: 2 }
     ];
+
+    questions.push(
+      { q: "What is 125 + 75?", options: ["190", "200", "210"], answer: 1 },
+      { q: "Which part of a plant takes in water from the soil?", options: ["Roots", "Flowers", "Leaves"], answer: 0 },
+      { q: "Which word is the opposite of 'ancient'?", options: ["Old", "Modern", "Historic"], answer: 1 },
+      { q: "What is half of 48?", options: ["22", "24", "26"], answer: 1 },
+      { q: "Which force pulls objects towards Earth?", options: ["Gravity", "Sound", "Light"], answer: 0 },
+      { q: "Which sentence is written as a question?", options: ["I like reading.", "Where is my book?", "The book is blue."], answer: 1 },
+      { q: "How many minutes are in 2 hours?", options: ["100", "120", "140"], answer: 1 },
+      { q: "Which material can be recycled to make new paper?", options: ["Used paper", "Food scraps", "Wet paint"], answer: 0 },
+      { q: "What is the next number: 3, 6, 12, 24, ...?", options: ["30", "36", "48"], answer: 2 },
+      { q: "Which punctuation mark ends an exclamation?", options: ["!", "?", ","], answer: 0 }
+    );
+
     let currentQuestion = 0;
     let score = 0;
     let answered = false;
@@ -216,3 +230,78 @@ document.querySelectorAll("[data-mascot]").forEach(character=>{
 });
 
 document.querySelectorAll("[data-quickgame]").forEach(button=>button.addEventListener("click",openQuiz));
+
+
+/* Extended learning journeys: 12 missions per world, grouped into 3 stages. */
+adventureSets.pirate.missions.push(
+ {topic:"Multiplication cave",q:"There are 4 rows of 6 treasure coins. How many coins are there?",options:["20","24","28"],answer:1,explain:"4 groups of 6 make 24."},
+ {topic:"Fractions",q:"You split a pizza into 4 equal slices and eat 1. What fraction did you eat?",options:["One quarter","One half","Three quarters"],answer:0,explain:"One of four equal parts is one quarter."},
+ {topic:"Money maths",q:"A map costs R18 and a compass costs R12. What is the total?",options:["R28","R30","R32"],answer:1,explain:"R18 + R12 = R30."},
+ {topic:"Direction challenge",q:"You face north and turn right. Which direction are you facing?",options:["West","East","South"],answer:1,explain:"A right turn from north points east."},
+ {topic:"Division",q:"24 gold coins are shared equally by 4 pirates. How many does each get?",options:["5","6","8"],answer:1,explain:"24 ÷ 4 = 6."},
+ {topic:"Word problem",q:"The crew has 35 supplies and uses 9. How many remain?",options:["24","26","27"],answer:1,explain:"35 − 9 = 26 supplies remain."},
+ {topic:"Final treasure code",q:"Solve the code: (5 × 3) + 7.",options:["20","22","25"],answer:1,explain:"5 × 3 = 15, then 15 + 7 = 22."}
+);
+adventureSets.space.missions.push(
+ {topic:"Planet facts",q:"Which planet is closest to the Sun?",options:["Mercury","Neptune","Earth"],answer:0,explain:"Mercury is the closest planet to the Sun."},
+ {topic:"Moon phases",q:"What do we call the Moon when its whole face looks bright?",options:["New Moon","Full Moon","Half Moon"],answer:1,explain:"A full Moon appears as a bright round disc."},
+ {topic:"Space maths",q:"A rocket travels 120 km in one hour. How far in 3 hours at the same speed?",options:["240 km","360 km","420 km"],answer:1,explain:"120 × 3 = 360 km."},
+ {topic:"Earth science",q:"What causes day and night on Earth?",options:["Earth spinning","The Moon spinning","Clouds moving"],answer:0,explain:"Earth rotates once about every 24 hours."},
+ {topic:"Continents",q:"Which is the largest continent?",options:["Africa","Asia","Europe"],answer:1,explain:"Asia is the largest continent by area."},
+ {topic:"Weather",q:"Which instrument measures temperature?",options:["Thermometer","Ruler","Compass"],answer:0,explain:"A thermometer measures how hot or cold something is."},
+ {topic:"Final space mission",q:"An astronaut sees 8 stars in each of 7 groups. How many stars?",options:["54","56","64"],answer:1,explain:"8 × 7 = 56 stars."}
+);
+adventureSets.superhero.missions.push(
+ {topic:"Confidence power",q:"You find a task difficult. What is a helpful thought?",options:["I can learn step by step","I must be perfect","I should stop trying"],answer:0,explain:"A growth mindset reminds us that skills improve with practice."},
+ {topic:"Healthy choices",q:"Which habit helps your body and brain?",options:["Getting enough sleep","Skipping breakfast every day","Never taking breaks"],answer:0,explain:"Sleep helps your body rest and your brain learn."},
+ {topic:"Friendship",q:"A friend tells you a problem. What should you do first?",options:["Listen kindly","Interrupt them","Tell everyone"],answer:0,explain:"Listening shows care and respect."},
+ {topic:"Courage",q:"You see someone being treated unfairly. What is a safe response?",options:["Join in","Get help from a trusted adult","Ignore danger"],answer:1,explain:"A trusted adult can help keep everyone safe."},
+ {topic:"Goal setting",q:"Which is the best first step towards a big goal?",options:["Make a small plan","Wait and hope","Try to do everything at once"],answer:0,explain:"Small steps make big goals easier to reach."},
+ {topic:"Team challenge",q:"Your team disagrees. What helps you decide fairly?",options:["Take turns explaining ideas","Let one person decide always","Stop listening"],answer:0,explain:"Respectful discussion helps teams find solutions."},
+ {topic:"Hero finale",q:"What makes someone a real everyday hero?",options:["Helping others and making thoughtful choices","Being better than everyone","Never making mistakes"],answer:0,explain:"Kindness, courage and responsibility are everyday superpowers."},
+ {topic:"Resilience",q:"After a disappointing result, what can you do?",options:["Review and practise","Give up forever","Blame someone"],answer:0,explain:"Reflecting and practising helps you improve."},
+ {topic:"Self-belief",q:"Which sentence shows positive self-talk?",options:["I cannot learn this","I am learning and getting better","Everyone else is smarter"],answer:1,explain:"Positive self-talk encourages effort and confidence."}
+);
+adventureSets.ocean.missions.push(
+ {topic:"Ocean food chains",q:"Which tiny organisms are an important food source for many sea animals?",options:["Plankton","Pebbles","Plastic"],answer:0,explain:"Plankton supports many ocean food webs."},
+ {topic:"Marine mammals",q:"How do dolphins breathe?",options:["Through lungs at the surface","Through fish gills","Through their tails"],answer:0,explain:"Dolphins are mammals and breathe air through a blowhole."},
+ {topic:"Ocean zones",q:"Which ocean area receives the most sunlight?",options:["Sunlit zone near the surface","Deep ocean floor","Underwater caves"],answer:0,explain:"Sunlight reaches the upper ocean zone."},
+ {topic:"Protect sea life",q:"Why are reusable water bottles helpful?",options:["They can reduce single-use plastic","They make more litter","They pollute rivers"],answer:0,explain:"Reusable bottles help reduce disposable plastic waste."},
+ {topic:"Coastal habitats",q:"Which habitat can protect coastlines and provide homes for fish?",options:["Mangrove forest","Car park","Shopping centre"],answer:0,explain:"Mangroves shelter wildlife and help protect shorelines."},
+ {topic:"Water cycle",q:"What is evaporation?",options:["Liquid water changing into vapour","Ice turning into rock","Rain falling from clouds"],answer:0,explain:"Heat changes liquid water into water vapour."},
+ {topic:"Ocean maths",q:"A diver sees 9 fish, then 8 more. How many fish?",options:["16","17","18"],answer:1,explain:"9 + 8 = 17 fish."},
+ {topic:"Sea turtle safety",q:"What should you do if you see a nesting sea turtle?",options:["Keep your distance and tell an adult","Touch the eggs","Shine a bright light at it"],answer:0,explain:"Wild animals need space; follow local conservation guidance."},
+ {topic:"Ocean finale",q:"Which action best protects ocean animals?",options:["Keep rubbish out of drains and waterways","Leave fishing line on the beach","Pour chemicals into storm drains"],answer:0,explain:"Preventing pollution protects ocean habitats."}
+);
+adventureSets.robot.missions.push(
+ {topic:"Algorithms",q:"An algorithm is...",options:["A clear set of steps to solve a problem","A type of screen","A computer snack"],answer:0,explain:"Algorithms are ordered instructions for completing tasks."},
+ {topic:"Debugging",q:"What does debugging mean?",options:["Finding and fixing mistakes in code","Turning off every computer","Drawing a robot"],answer:0,explain:"Debugging helps a program work as intended."},
+ {topic:"Patterns",q:"What comes next: circle, square, circle, square, ...?",options:["Triangle","Circle","Star"],answer:1,explain:"The pattern alternates circle, square."},
+ {topic:"Inputs and outputs",q:"A keyboard is mainly used to...",options:["Enter information","Print paper","Play sound"],answer:0,explain:"A keyboard is an input device."},
+ {topic:"Online safety",q:"A stranger online asks for your home address. What should you do?",options:["Keep it private and tell a trusted adult","Send it quickly","Post it publicly"],answer:0,explain:"Never share private information with strangers online."},
+ {topic:"Machines",q:"Which simple machine is a ramp?",options:["Inclined plane","Pulley","Wheel and axle"],answer:0,explain:"A ramp is an inclined plane that makes moving objects easier."},
+ {topic:"Coding logic",q:"If a robot repeats an instruction 4 times, this is called a...",options:["Loop","Battery","Wallpaper"],answer:0,explain:"A loop repeats a set of instructions."},
+ {topic:"Technology maths",q:"A robot has 3 wheels. How many wheels do 5 robots have?",options:["8","15","20"],answer:1,explain:"3 × 5 = 15 wheels."},
+ {topic:"Robot finale",q:"What should you do before trusting information from a website?",options:["Check it with a trusted source or adult","Believe every headline","Share it immediately"],answer:0,explain:"Checking information helps you spot mistakes and misinformation."}
+);
+adventureSets.nature.missions.push(
+ {topic:"Habitats",q:"What is a habitat?",options:["A place where an organism lives","A type of weather","A kind of rock"],answer:0,explain:"A habitat provides the conditions living things need."},
+ {topic:"Food chains",q:"Which living thing usually starts a food chain by making its own food?",options:["A green plant","A lion","A mushroom"],answer:0,explain:"Plants use sunlight to make food."},
+ {topic:"Weather and climate",q:"Which tool measures rainfall?",options:["Rain gauge","Thermometer","Compass"],answer:0,explain:"A rain gauge collects and measures rainfall."},
+ {topic:"Animal adaptations",q:"Why does a giraffe have a long neck?",options:["It can reach leaves high in trees","It can breathe underwater","It can fly"],answer:0,explain:"A long neck helps giraffes reach food in tall trees."},
+ {topic:"Reduce and reuse",q:"Which is an example of reusing?",options:["Using a jar again for storage","Throwing every jar away","Buying a new jar each day"],answer:0,explain:"Reusing an item gives it another purpose."},
+ {topic:"Water conservation",q:"Which action saves water?",options:["Turn off the tap while brushing teeth","Leave taps running","Wash one item at a time under a running tap"],answer:0,explain:"Turning off taps when not needed saves water."},
+ {topic:"South African wildlife",q:"Which animal is one of Africa's Big Five?",options:["Elephant","Penguin","Dolphin"],answer:0,explain:"The elephant is one of the Big Five."},
+ {topic:"Plant science",q:"What is the process called when plants make food using sunlight?",options:["Photosynthesis","Evaporation","Digestion"],answer:0,explain:"Photosynthesis uses light energy to make sugars."},
+ {topic:"Nature finale",q:"A habitat is damaged. Which action can help wildlife?",options:["Restore native plants and protect the area","Leave more litter","Remove all trees"],answer:0,explain:"Healthy native habitats support local wildlife."}
+);
+/* Show stage, mission count and a clear sense of progress throughout each journey. */
+const originalRenderAdventureMission=renderAdventureMission;
+renderAdventureMission=function(){
+ originalRenderAdventureMission();
+ const stage=Math.floor(adventureIndex/4)+1;
+ const stageNames=["Learn","Practise","Master"];
+ adventureTopic.textContent=stageNames[stage-1]+" • Stage "+stage+" of 3 • Mission "+(adventureIndex+1)+" of "+activeAdventure.missions.length;
+ adventureIntro.textContent=activeAdventure.intro+" Keep going — each stage unlocks a tougher challenge!";
+};
+
