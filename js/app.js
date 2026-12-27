@@ -90,6 +90,27 @@ const adventureSets={
  {topic:"Nature discovery",q:"Which of these is a natural satellite of Earth?",options:["The Moon","The Sun","Jupiter"],answer:0,explain:"The Moon travels around Earth."}
  ]}
 };
+
+adventureSets.superhero={title:"🦸 Superhero Academy",intro:"Everyday heroes use kindness, courage and teamwork. Complete your training!",missions:[
+ {topic:"Kindness power",q:"A classmate is sitting alone. What is a kind thing to do?",options:["Invite them to join you","Laugh at them","Ignore them"],answer:0,explain:"Including others helps everyone feel welcome."},
+ {topic:"Teamwork",q:"Your team has different ideas. What should you do?",options:["Listen and work together","Shout the loudest","Give up"],answer:0,explain:"Listening helps a team find a good solution."},
+ {topic:"Problem solving",q:"You make a mistake while learning. What is the brave choice?",options:["Never try again","Learn from it and try again","Blame a friend"],answer:1,explain:"Mistakes help our brains learn and grow."}
+]};
+adventureSets.ocean={title:"🐬 Underwater Kingdom",intro:"Dive beneath the waves and discover amazing ocean life!",missions:[
+ {topic:"Sea life",q:"Which animal is a mammal that lives in the ocean?",options:["Dolphin","Shark","Octopus"],answer:0,explain:"Dolphins breathe air and feed their babies milk."},
+ {topic:"Ocean habitats",q:"What is a coral reef?",options:["A type of cloud","A busy underwater habitat","A mountain"],answer:1,explain:"Coral reefs are homes for many ocean creatures."},
+ {topic:"Ocean protection",q:"What should you do with plastic litter at the beach?",options:["Leave it in the sand","Throw it into the sea","Put it in the correct bin"],answer:2,explain:"Keeping plastic out of the ocean protects sea animals."}
+]};
+adventureSets.robot={title:"🤖 Robot & Technology City",intro:"Power up your thinking and discover how technology works!",missions:[
+ {topic:"Coding basics",q:"A sequence is...",options:["A set of steps in order","A kind of battery","A screen colour"],answer:0,explain:"Computers follow instructions in a particular order."},
+ {topic:"Robotics",q:"What does a robot need to follow a task?",options:["Instructions","A sandwich","A school bag"],answer:0,explain:"Robots use instructions or programs to do tasks."},
+ {topic:"Smart technology",q:"Which is a safe way to use a computer?",options:["Share your password","Ask a trusted adult if unsure","Click every pop-up"],answer:1,explain:"A trusted adult can help you stay safe online."}
+]};
+adventureSets.nature={title:"🦒 Nature & Discovery",intro:"Explore the living world and learn how to care for our planet!",missions:[
+ {topic:"Wildlife",q:"Which animal is native to Africa?",options:["Giraffe","Kangaroo","Polar bear"],answer:0,explain:"Giraffes live naturally in parts of Africa."},
+ {topic:"Plants",q:"What do most plants need to grow?",options:["Plastic and paint","Sunlight and water","Only darkness"],answer:1,explain:"Plants need sunlight, water and nutrients to grow."},
+ {topic:"Conservation",q:"Why should we protect forests?",options:["They are homes for wildlife","They make litter","They stop all rain"],answer:0,explain:"Forests provide habitats for many plants and animals."}
+]};
 let activeAdventure=null,adventureIndex=0,adventureScore=0,adventureLocked=false;
 const adventureModal=document.getElementById("adventureModal");
 const adventureTitle=document.getElementById("adventureTitle");
