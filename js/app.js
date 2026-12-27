@@ -214,3 +214,5 @@ document.querySelectorAll("[data-mascot]").forEach(character=>{
   speech.classList.remove("mascot-speech");void speech.offsetWidth;speech.classList.add("mascot-speech");
  });
 });
+
+document.querySelectorAll("[data-quickgame]").forEach(button=>button.addEventListener("click",openQuiz));
