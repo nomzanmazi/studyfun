@@ -1,307 +1,44 @@
-    const questions = [
-      { q: "Which planet is known as the Red Planet?", options: ["Venus", "Mars", "Jupiter"], answer: 1 },
-      { q: "What is 9 × 7?", options: ["63", "56", "72"], answer: 0 },
-      { q: "Which word is a synonym of 'happy'?", options: ["Tired", "Joyful", "Angry"], answer: 1 },
-      { q: "What do plants use to make food?", options: ["Moonlight", "Sunlight", "Sand"], answer: 1 },
-      { q: "Which shape has three sides?", options: ["Square", "Circle", "Triangle"], answer: 2 }
-    ];
-
-    questions.push(
-      { q: "What is 125 + 75?", options: ["190", "200", "210"], answer: 1 },
-      { q: "Which part of a plant takes in water from the soil?", options: ["Roots", "Flowers", "Leaves"], answer: 0 },
-      { q: "Which word is the opposite of 'ancient'?", options: ["Old", "Modern", "Historic"], answer: 1 },
-      { q: "What is half of 48?", options: ["22", "24", "26"], answer: 1 },
-      { q: "Which force pulls objects towards Earth?", options: ["Gravity", "Sound", "Light"], answer: 0 },
-      { q: "Which sentence is written as a question?", options: ["I like reading.", "Where is my book?", "The book is blue."], answer: 1 },
-      { q: "How many minutes are in 2 hours?", options: ["100", "120", "140"], answer: 1 },
-      { q: "Which material can be recycled to make new paper?", options: ["Used paper", "Food scraps", "Wet paint"], answer: 0 },
-      { q: "What is the next number: 3, 6, 12, 24, ...?", options: ["30", "36", "48"], answer: 2 },
-      { q: "Which punctuation mark ends an exclamation?", options: ["!", "?", ","], answer: 0 }
-    );
-
-    let currentQuestion = 0;
-    let score = 0;
-    let answered = false;
-    const modal = document.getElementById("quizModal");
-    const progress = document.getElementById("modalProgress");
-    const questionText = document.getElementById("questionText");
-    const options = document.getElementById("options");
-
-    function renderQuestion() {
-      answered = false;
-      progress.style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
-      questionText.textContent = `${currentQuestion + 1}. ${questions[currentQuestion].q}`;
-      options.innerHTML = "";
-      questions[currentQuestion].options.forEach((option, index) => {
-        const button = document.createElement("button");
-        button.className = "quiz-option";
-        button.textContent = option;
-        button.addEventListener("click", () => chooseAnswer(index, button));
-        options.appendChild(button);
-      });
-    }
-    function chooseAnswer(index, button) {
-      if (answered) return;
-      answered = true;
-      const correct = questions[currentQuestion].answer;
-      if (index === correct) { score++; button.classList.add("correct"); }
-      else {
-        button.classList.add("wrong");
-        options.children[correct].classList.add("correct");
-      }
-      setTimeout(() => {
-        currentQuestion++;
-        if (currentQuestion < questions.length) renderQuestion();
-        else showResult();
-      }, 700);
-    }
-    function showResult() {
-      progress.style.width = "100%";
-      questionText.textContent = `You scored ${score} out of ${questions.length}!`;
-      options.innerHTML = `<button class="primary-button" id="playAgain" style="width:100%">Play again</button>`;
-      document.getElementById("playAgain").addEventListener("click", openQuiz);
-      const streak = document.getElementById("streakCount");
-      streak.textContent = String(Number(streak.textContent) + (score >= 4 ? 1 : 0));
-      localStorage.setItem("studyfun-best-score", String(Math.max(score, Number(localStorage.getItem("studyfun-best-score") || 0))));
-    }
-    function openQuiz() {
-      currentQuestion = 0; score = 0;
-      modal.classList.add("open");
-      renderQuestion();
-      document.getElementById("closeQuiz").focus();
-    }
-    function closeQuiz() { modal.classList.remove("open"); }
-    document.getElementById("openQuiz").addEventListener("click", openQuiz);
-    document.getElementById("startLearning").addEventListener("click", openQuiz);
-    document.getElementById("exploreGames").addEventListener("click", () => document.getElementById("games").scrollIntoView());
-    document.getElementById("closeQuiz").addEventListener("click", closeQuiz);
-    modal.addEventListener("click", event => { if (event.target === modal) closeQuiz(); });
-    document.addEventListener("keydown", event => { if (event.key === "Escape") closeQuiz(); });
-    document.getElementById("menuButton").addEventListener("click", event => {
-      const links = document.getElementById("navLinks");
-      const open = links.classList.toggle("mobile-open");
-      event.currentTarget.setAttribute("aria-expanded", open);
-    });
-    document.querySelectorAll(".nav-links a").forEach(link => link.addEventListener("click", () => {
-      document.getElementById("navLinks").classList.remove("mobile-open");
-      document.getElementById("menuButton").setAttribute("aria-expanded", "false");
-    }));
-
-/* Phase 2: playable learning adventure worlds */
-const adventureSets={
- pirate:{title:"🏴‍☠️ Pirate Island",intro:"Ahoy, explorer! Solve five treasure clues to find the captain's golden chest.",missions:[
- {topic:"Treasure maths",q:"You find 12 gold coins and then 8 more. How many coins do you have?",options:["18","20","22"],answer:1,explain:"12 + 8 = 20 gold coins!"},
- {topic:"Number patterns",q:"Complete the treasure pattern: 5, 10, 15, __.",options:["18","20","25"],answer:1,explain:"We add 5 each time. The next number is 20."},
- {topic:"Shapes",q:"A treasure map marks a triangle. How many sides does it have?",options:["3","4","5"],answer:0,explain:"A triangle has 3 sides."},
- {topic:"Logic puzzle",q:"The key is in the box, not under it. Where should you look?",options:["Under the box","Inside the box","In the sea"],answer:1,explain:"Read the clue carefully: the key is inside the box."},
- {topic:"Treasure sharing",q:"Share 15 gems equally between 3 pirates. How many gems each?",options:["4","5","6"],answer:1,explain:"15 divided by 3 is 5 gems each."}
- ]},
- space:{title:"🚀 Space Explorers",intro:"Blast off! Answer five discovery questions as you explore planets and our world.",missions:[
- {topic:"Our solar system",q:"Which planet is famous for its beautiful rings?",options:["Saturn","Mercury","Earth"],answer:0,explain:"Saturn is famous for its bright rings."},
- {topic:"Our planet",q:"What covers most of Earth's surface?",options:["Forests","Water","Deserts"],answer:1,explain:"Water covers about 71% of Earth's surface."},
- {topic:"Space science",q:"What gives Earth light and warmth during the day?",options:["The Moon","The Sun","Mars"],answer:1,explain:"The Sun is our star and gives us light and warmth."},
- {topic:"Geography",q:"What is the name of the continent where South Africa is?",options:["Asia","Africa","Europe"],answer:1,explain:"South Africa is at the southern tip of Africa."},
- {topic:"Nature discovery",q:"Which of these is a natural satellite of Earth?",options:["The Moon","The Sun","Jupiter"],answer:0,explain:"The Moon travels around Earth."}
- ]}
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const LANGUAGES=["English","Afrikaans","isiNdebele","isiXhosa","isiZulu","Sepedi (Sesotho sa Leboa)","Sesotho","Setswana","siSwati","Tshivenda","itsonga"];
+const WORLDS={
+math:{name:"Maths Kingdom",emoji:"🧙‍♂️",tint:"#eee8ff",tag:"NUMBERS • LOGIC • PROBLEM SOLVING",intro:"Welcome to Maths Kingdom! Every number is a clue. Read the mini lesson, then use your number powers to complete the missions.",lesson:"Maths helps us notice patterns, solve everyday problems and make smart choices. Try breaking a big problem into smaller steps. Check your answer and remember: mistakes are clues that help your brain grow.",stages:["Number Valley","Pattern Peaks","The Logic Castle"],missions:[
+["What is 8 × 7?","56",["54","48","63"],"8 groups of 7 make 56."],["What is half of 86?","43",["42","46"," forty"],"Half means divide by 2. 86 ÷ 2 = 43."],["A shop has 35 apples and sells 12. How many are left?","23",["22","24","25"],"35 − 12 = 23 apples."],["What is 125 + 75?","200",["190","210","175"],"125 + 75 = 200."],["Which fraction is equal to one half?","2/4",["1/3","3/4","2/3"],"Two out of four equal parts make one half."],["What comes next: 5, 10, 15, 20, ...?","25",["22","30","35"],"The pattern adds 5 each time."],["A rectangle is 6 cm long and 4 cm wide. What is its area?","24 cm²",["10 cm²","20 cm²","24 cm²"],"Area = length × width = 6 × 4 = 24."],["You share 48 sweets equally among 6 friends. How many each?","8",["6","7","9"],"48 ÷ 6 = 8."],["Which number is a multiple of 9?","63",["62","64","65"],"9 × 7 = 63."],["A movie starts at 14:30 and lasts 90 minutes. When does it end?","16:00",["15:30","16:30","17:00"],"90 minutes is 1 hour and 30 minutes."],["What is 15% of 100?","15",["10","5","25"],"15% means 15 out of every 100."],["A bag costs R85. You pay R100. What change should you get?","R15",["R10","R20","R25"],"R100 − R85 = R15."],["What is 12 × 12?","144",["124","132","154"],"12 groups of 12 make 144."],["A bus has 42 seats. 27 are occupied. How many are empty?","15",["14","16","17"],"42 − 27 = 15."],["Solve the final code: (9 × 6) + 14.","68",["64","66","72"],"9 × 6 = 54, then 54 + 14 = 68."]] },
+words:{name:"Word Adventure",emoji:"🦉",tint:"#fff0cf",tag:"READING • SPELLING • LANGUAGE",intro:"Welcome, word explorer! Words can unlock ideas, tell stories and help us understand each other.",lesson:"Good readers look for clues in sentences. A noun names a person, place or thing. A verb shows an action. Adjectives describe. Read the whole sentence, look at the words around an unfamiliar word and use those clues to work out its meaning.",stages:["Letter Lagoon","Grammar Grove","Story Mountain"],missions:[
+["Which word is a synonym for 'enormous'?","Huge",["Tiny","Quiet","Narrow"],"Enormous and huge both mean very big."],["Choose the correctly spelt word.","Beautiful",["Beautifull","Beutiful","Beautifal"],"Beautiful is spelled b-e-a-u-t-i-f-u-l."],["Which word is the verb: 'The puppy runs quickly'?","runs",["puppy","quickly","the"],"Runs tells us the action."],["What is the plural of 'child'?","children",["childs","childes","childrens"],"The plural of child is children."],["Which punctuation mark ends a question?","?",[".","!",","],"A question mark is used at the end of a direct question."],["What is the opposite of 'generous'?","Selfish",["Kind","Helpful","Giving"],"Selfish means thinking only of yourself."],["Which word is an adjective in 'The bright sun shines'?","bright",["sun","shines","the"],"Bright describes the sun."],["Choose the correct sentence.","We are going home.",["We is going home.","We am going home.","We be going home."],"We use 'are' with 'we'."],["What does 'predict' mean?","To make a guess about what may happen",["To remember the past","To draw a picture","To whisper"],"A prediction is an informed guess about the future."],["Which word rhymes with 'light'?","Bright",["Late","Lot","Lift"],"Light and bright share the same ending sound."],["What is the past tense of 'teach'?","Taught",["Teached","Teaching","Teaches"],"Teach changes to taught in the past tense."],["Which is a compound word?","Sunflower",["Sunny","Flowering","Sunshineful"],"Sunflower joins two words: sun and flower."],["What is the main idea of a paragraph?","The most important point",["The longest word","The last sentence only","The title colour"],"The main idea tells what the paragraph is mostly about."],["Which word means 'to look closely'?","Examine",["Ignore","Forget","Escape"],"To examine is to look at something carefully."],["Choose the best ending: 'The brave explorer opened the door and...'","stepped into the glowing cave",["because it was a door","very quickly blue","under the table"],"A good story ending continues the action and makes sense."]] },
+science:{name:"Science Lab",emoji:"👩‍🔬",tint:"#dff7ed",tag:"SPACE • NATURE • DISCOVERY",intro:"Put on your thinking goggles! Scientists ask questions, look for evidence and test ideas.",lesson:"Science is a way of exploring how the world works. Observe carefully, ask a question, make a prediction, test it fairly and record what happens. Evidence helps us decide whether an idea makes sense.",stages:["Planet Station","Nature Detectives","Inventor's Lab"],missions:[
+["Which planet is known as the Red Planet?","Mars",["Venus","Jupiter","Mercury"],"Iron-rich dust makes the surface of Mars look reddish."],["What do plants absorb from the Sun to help make food?","Light energy",["Sound","Wind","Moonlight"],"Plants use light energy during photosynthesis."],["Which part of the body pumps blood?","Heart",["Lungs","Stomach","Brain"],"The heart pumps blood around the body."],["What is water changing from liquid to gas called?","Evaporation",["Freezing","Melting","Condensation"],"Evaporation happens when liquid water becomes water vapour."],["Which force pulls objects towards Earth?","Gravity",["Magnetism","Friction","Electricity"],"Gravity attracts objects towards one another."],["Which animal is a mammal?","Dolphin",["Shark","Octopus","Turtle"],"Dolphins breathe air and feed milk to their young."],["What is the closest star to Earth?","The Sun",["Sirius","Polaris","The Moon"],"The Sun is our nearest star."],["Which material is attracted to a magnet?","Iron",["Wood","Plastic","Paper"],"Iron is a magnetic material."],["What gas do humans need to breathe to live?","Oxygen",["Carbon dioxide","Helium","Hydrogen"],"Our bodies use oxygen for respiration."],["What is the centre of an atom called?","Nucleus",["Shell","Cell","Orbit"],"The nucleus contains protons and usually neutrons."],["Which simple machine is a ramp?","Inclined plane",["Pulley","Lever","Wheel"],"A ramp is an inclined plane."],["What causes day and night on Earth?","Earth rotating",["The Moon changing shape","Clouds moving","The Sun switching off"],"Earth spins on its axis, creating day and night."],["Which state of matter has a fixed shape?","Solid",["Liquid","Gas","Vapour"],"A solid keeps its shape unless a force changes it."],["Why do we repeat an experiment?","To check that results are reliable",["To make it take longer","To change the question","To avoid recording results"],"Repeating tests helps scientists see whether results are consistent."]] },
+southafrica:{name:"South Africa Explorer",emoji:"🦁",tint:"#dff1ff",tag:"GEOGRAPHY • WILDLIFE • HERITAGE",intro:"Welcome to our beautiful home! Travel across South Africa and discover its places, people, animals and stories.",lesson:"South Africa has nine provinces, many languages and extraordinary landscapes. We can learn about our country by reading maps, respecting different communities and protecting the plants and animals that share our home.",stages:["Wildlife Safari","Map Masters","Our Amazing Home"],missions:[
+["How many provinces does South Africa have?","9",["7","8","10"],"South Africa has nine provinces."],["What is the administrative capital of South Africa?","Pretoria",["Cape Town","Durban","Johannesburg"],"Pretoria is the administrative capital."],["Which is the largest land animal?","African elephant",["Giraffe","Rhino","Hippo"],"The African elephant is the largest land animal."],["Which ocean lies along South Africa's east coast?","Indian Ocean",["Atlantic Ocean","Arctic Ocean","Pacific Ocean"],"The Indian Ocean borders the east coast."],["What is the name of South Africa's currency?","Rand",["Pula","Dollar","Euro"],"The South African currency is the rand (R)."],["Which mountain overlooks Cape Town?","Table Mountain",["Drakensberg","Magaliesberg","Kilimanjaro"],"Table Mountain is a famous landmark in Cape Town."],["Which animal is one of the Big Five?","Leopard",["Meerkat","Ostrich","Cheetah"],"The Big Five are lion, leopard, elephant, rhino and buffalo."],["What do we call a book of maps?","Atlas",["Dictionary","Diary","Recipe book"],"An atlas is a collection of maps."],["Which province is home to the Kruger National Park?","Mpumalanga and Limpopo",["Western Cape only","Free State only","Northern Cape only"],"Kruger National Park stretches across Limpopo and Mpumalanga."],["What is the southern tip of Africa called?","Cape Agulhas",["Cape Point","Cape Town","Durban Point"],"Cape Agulhas is the southernmost point of the African continent."],["Which is a renewable energy source?","Sunlight",["Coal","Petrol","Diesel"],"Solar energy comes from sunlight and is renewable."],["What is a community?","People who live, work or share a place together",["Only a sports team","A kind of mountain","A type of weather"],"Communities are groups of people connected by place or interests."],["Which language is one of South Africa's official languages?","isiXhosa",["Swahili","French","Portuguese"],"isiXhosa is one of South Africa's 12 official languages."],["Why are national parks important?","They help protect wildlife and habitats",["They remove all plants","They stop animals finding food","They are only shopping areas"],"Protected areas help conserve biodiversity."],["What should you do with litter during a nature visit?","Take it with you and dispose of it properly",["Leave it beside the path","Throw it into a river","Hide it under a bush"],"Keeping nature clean protects animals and habitats."]] },
+creative:{name:"Creativity Studio",emoji:"🦄",tint:"#ffe5ec",tag:"IMAGINATION • PATTERNS • DESIGN",intro:"There are a million ways to solve a problem. This studio is where curious ideas become brilliant discoveries.",lesson:"Creative thinking means trying ideas, noticing patterns and being willing to change your plan. There is often more than one way to solve a challenge. Explain your thinking, test your idea and improve it.",stages:["Pattern Playground","Puzzle Workshop","Big Idea Boulevard"],missions:[
+["What comes next: red, blue, red, blue, ...?","red",["green","yellow","purple"],"The pattern alternates red and blue."],["Which shape has 5 sides?","Pentagon",["Triangle","Hexagon","Circle"],"A pentagon has five straight sides."],["If you fold a square in half, what do you get?","A rectangle",["A circle","A triangle every time","A pentagon"],"A square folded in half makes a rectangle."],["Which object would make the best bridge support?","A strong triangle frame",["A loose paper sheet","A thin thread","A soft sponge"],"Triangles make strong, stable structures."],["What comes next: 2, 4, 8, 16, ...?","32",["18","24","30"],"Each number doubles."],["Which item can be used to build a model tower?","Recycled cardboard",["Liquid soap","Fresh fruit only","Water"],"Cardboard is a useful material for building models."],["A puzzle has 4 pieces in each of 3 rows. How many pieces?","12",["7","10","14"],"4 × 3 = 12 pieces."],["Which is the best way to improve an invention?","Test it and make changes",["Never test it","Hide it away","Stop after one idea"],"Testing helps you discover what works and what needs improving."],["Which word completes the analogy: Bird is to nest as bee is to...?","Hive",["Web","Den","Stable"],"A hive is where many bees live."],["You have 3 colours. How many different pairs can you make?","3",["2","4","6"],"The pairs are colour 1+2, 1+3 and 2+3."],["Which tool is best for measuring a straight line?","Ruler",["Paintbrush","Spoon","Comb"],"A ruler measures length."],["What is the best first step when planning a poster?","Decide its message and audience",["Choose random stickers","Write everything in tiny letters","Skip the plan"],"A clear message helps guide the design."],["A pattern repeats every 4 shapes. What is its cycle length?","4",["2","3","5"],"The cycle length is the number of items before it repeats."],["Which idea shows reusing creatively?","Turning a jar into a pencil holder",["Throwing it away","Breaking it for fun","Leaving it outside"],"Reusing materials gives them a new purpose."],["A friend has a different solution. What should you do?","Listen and compare both ideas",["Refuse to listen","Laugh at the idea","Stop working together"],"Different ideas can help a team find an even better solution."]] },
+life:{name:"Life & Confidence",emoji:"🦸",tint:"#fff0d9",tag:"KINDNESS • COURAGE • EVERYDAY SKILLS",intro:"Everyday heroes use kindness, courage and good choices. These missions help you grow strong on the inside.",lesson:"Confidence grows when we try, practise and learn from mistakes. We can name our feelings, ask for help, listen to others and take small steps towards goals. Being kind to yourself and other people matters.",stages:["Confidence Camp","Kindness Kingdom","Goal Getters"],missions:[
+["You find a task difficult. What is a helpful thought?","I can learn step by step",["I must be perfect","I should never try","Everyone else is better"],"A growth mindset reminds us that practice helps us improve."],["A friend is speaking about a problem. What should you do?","Listen kindly",["Interrupt them","Laugh at them","Tell everyone"],"Listening shows care and respect."],["You feel upset. What is a healthy first step?","Pause and name the feeling",["Shout at someone","Pretend feelings do not exist","Break something"],"Naming feelings can help us understand what we need."],["What helps you reach a big goal?","A small plan with steps",["Waiting without trying","Doing everything at once","Giving up quickly"],"Small steps make big goals easier to achieve."],["Someone online asks for your password. What should you do?","Keep it private and tell a trusted adult",["Share it","Post it publicly","Send it to a stranger"],"Passwords are private. Never share them with strangers."],["You make a mistake. What can you do?","Learn from it and try again",["Decide you are a failure","Blame everyone","Stop learning"],"Mistakes are part of learning."],["What is a kind way to disagree?","I see it differently because...",["You are silly","I will not listen","Go away"],"Respectful words help people share ideas safely."],["You have homework and playtime. What is a helpful choice?","Make a plan for both",["Forget all responsibilities","Stay up all night","Never take a break"],"Planning helps balance responsibilities and rest."],["A person is being bullied. What is a safe action?","Tell a trusted adult and support the person kindly",["Join in","Share the hurtful message","Keep it secret if someone is unsafe"],"Trusted adults can help keep people safe."],["Which habit supports a healthy body?","Regular movement, rest and balanced food",["Never sleeping","Skipping all meals","Sitting all day"],"Healthy routines support our bodies and minds."],["What does empathy mean?","Trying to understand how someone else feels",["Winning every argument","Ignoring feelings","Always agreeing"],"Empathy means considering another person's feelings."],["You are nervous about trying something new. What could help?","Take one small brave step",["Avoid it forever","Tell yourself you cannot","Laugh at yourself"],"Courage can mean taking a small step even when nervous."],["Which is a SMART goal?","Read for 15 minutes each day this week",["Become perfect tomorrow","Do everything","Maybe read sometime"],"A clear goal says what you will do and when."],["A classmate is left out of a game. What could you do?","Invite them to join if they want",["Ignore them","Make fun of them","Tell others not to play"],"Including others helps build belonging."],["What is a good way to ask for help?","Explain what you tried and what is confusing",["Stay silent forever","Pretend you understand","Get angry at the helper"],"Clear questions help others understand how to support you."]] }
 };
-
-adventureSets.superhero={title:"🦸 Superhero Academy",intro:"Everyday heroes use kindness, courage and teamwork. Complete your training!",missions:[
- {topic:"Kindness power",q:"A classmate is sitting alone. What is a kind thing to do?",options:["Invite them to join you","Laugh at them","Ignore them"],answer:0,explain:"Including others helps everyone feel welcome."},
- {topic:"Teamwork",q:"Your team has different ideas. What should you do?",options:["Listen and work together","Shout the loudest","Give up"],answer:0,explain:"Listening helps a team find a good solution."},
- {topic:"Problem solving",q:"You make a mistake while learning. What is the brave choice?",options:["Never try again","Learn from it and try again","Blame a friend"],answer:1,explain:"Mistakes help our brains learn and grow."}
-]};
-adventureSets.ocean={title:"🐬 Underwater Kingdom",intro:"Dive beneath the waves and discover amazing ocean life!",missions:[
- {topic:"Sea life",q:"Which animal is a mammal that lives in the ocean?",options:["Dolphin","Shark","Octopus"],answer:0,explain:"Dolphins breathe air and feed their babies milk."},
- {topic:"Ocean habitats",q:"What is a coral reef?",options:["A type of cloud","A busy underwater habitat","A mountain"],answer:1,explain:"Coral reefs are homes for many ocean creatures."},
- {topic:"Ocean protection",q:"What should you do with plastic litter at the beach?",options:["Leave it in the sand","Throw it into the sea","Put it in the correct bin"],answer:2,explain:"Keeping plastic out of the ocean protects sea animals."}
-]};
-adventureSets.robot={title:"🤖 Robot & Technology City",intro:"Power up your thinking and discover how technology works!",missions:[
- {topic:"Coding basics",q:"A sequence is...",options:["A set of steps in order","A kind of battery","A screen colour"],answer:0,explain:"Computers follow instructions in a particular order."},
- {topic:"Robotics",q:"What does a robot need to follow a task?",options:["Instructions","A sandwich","A school bag"],answer:0,explain:"Robots use instructions or programs to do tasks."},
- {topic:"Smart technology",q:"Which is a safe way to use a computer?",options:["Share your password","Ask a trusted adult if unsure","Click every pop-up"],answer:1,explain:"A trusted adult can help you stay safe online."}
-]};
-adventureSets.nature={title:"🦒 Nature & Discovery",intro:"Explore the living world and learn how to care for our planet!",missions:[
- {topic:"Wildlife",q:"Which animal is native to Africa?",options:["Giraffe","Kangaroo","Polar bear"],answer:0,explain:"Giraffes live naturally in parts of Africa."},
- {topic:"Plants",q:"What do most plants need to grow?",options:["Plastic and paint","Sunlight and water","Only darkness"],answer:1,explain:"Plants need sunlight, water and nutrients to grow."},
- {topic:"Conservation",q:"Why should we protect forests?",options:["They are homes for wildlife","They make litter","They stop all rain"],answer:0,explain:"Forests provide habitats for many plants and animals."}
-]};
-let activeAdventure=null,activeAdventureKey="",adventureIndex=0,adventureScore=0,adventureLocked=false;
-const adventureModal=document.getElementById("adventureModal");
-const adventureTitle=document.getElementById("adventureTitle");
-const adventureIntro=document.getElementById("adventureIntro");
-const adventureProgress=document.getElementById("adventureProgress");
-const adventureTopic=document.getElementById("adventureTopic");
-const adventureQuestion=document.getElementById("adventureQuestion");
-const adventureOptions=document.getElementById("adventureOptions");
-const adventureFeedback=document.getElementById("adventureFeedback");
-function openAdventure(name){
- activeAdventure=adventureSets[name];if(!activeAdventure)return;
- activeAdventureKey=name;
- adventureIndex=0;adventureScore=0;adventureTitle.textContent=activeAdventure.title;
- adventureIntro.textContent=activeAdventure.intro;adventureModal.classList.add("open");
- renderAdventureMission();document.getElementById("closeAdventure").focus();
-}
-function renderAdventureMission(){
- adventureLocked=false;const mission=activeAdventure.missions[adventureIndex];
- adventureProgress.style.width=`${(adventureIndex/activeAdventure.missions.length)*100}%`;
- adventureTopic.textContent=mission.topic;adventureQuestion.textContent=`${adventureIndex+1}. ${mission.q}`;
- adventureFeedback.textContent="";adventureOptions.innerHTML="";
- mission.options.forEach((answer,index)=>{
-  const button=document.createElement("button");button.className="quiz-option";button.textContent=answer;
-  button.addEventListener("click",()=>chooseAdventureAnswer(index,button));adventureOptions.appendChild(button);
- });
-}
-function chooseAdventureAnswer(index,button){
- if(adventureLocked)return;adventureLocked=true;const mission=activeAdventure.missions[adventureIndex];
- if(index===mission.answer){adventureScore++;button.classList.add("correct");adventureFeedback.textContent="⭐ Brilliant! "+mission.explain;}
- else{button.classList.add("wrong");adventureOptions.children[mission.answer].classList.add("correct");adventureFeedback.textContent="Good try! "+mission.explain;}
- window.setTimeout(()=>{adventureIndex++;if(adventureIndex<activeAdventure.missions.length)renderAdventureMission();else showAdventureResult();},1100);
-}
-function loadLearnerProgress(){
- try{return JSON.parse(localStorage.getItem("studyfun-learner-progress")||'{"completed":[],"bestStars":{}}');}
- catch(error){return {completed:[],bestStars:{}};}
-}
-function saveLearnerProgress(data){
- try{localStorage.setItem("studyfun-learner-progress",JSON.stringify(data));}catch(error){}
-}
-function updateProgressDisplay(){
- const data=loadLearnerProgress();
- const completed=Array.isArray(data.completed)?data.completed:[];
- const bestStars=data.bestStars||{};
- const stars=Object.values(bestStars).reduce((sum,value)=>sum+Number(value||0),0);
- document.getElementById("progressWorlds").textContent=String(completed.length);
- document.getElementById("progressStars").textContent=String(stars);
- const achievements=[
-  {label:"🌱 First Explorer",unlocked:completed.length>=1},
-  {label:"🧭 World Traveller",unlocked:completed.length>=3},
-  {label:"🏆 Six-World Champion",unlocked:completed.length>=6}
- ];
- document.getElementById("achievementList").innerHTML=achievements.map(item=>`<span class="achievement ${item.unlocked?"":"locked"}">${item.label}</span>`).join("");
-}
-function saveAdventureProgress(){
- const data=loadLearnerProgress();
- if(!Array.isArray(data.completed))data.completed=[];
- if(!data.bestStars)data.bestStars={};
- if(!data.completed.includes(activeAdventureKey))data.completed.push(activeAdventureKey);
- const total=activeAdventure.missions.length;
- const earned=adventureScore>=total-1?3:adventureScore>=Math.ceil(total/2)?2:1;
- data.bestStars[activeAdventureKey]=Math.max(Number(data.bestStars[activeAdventureKey]||0),earned);
- saveLearnerProgress(data);updateProgressDisplay();
-}
-function showAdventureResult(){
- adventureProgress.style.width="100%";const total=activeAdventure.missions.length;
- saveAdventureProgress();
- const earned=adventureScore>=total-1?3:adventureScore>=Math.ceil(total/2)?2:1;
- const stars="⭐".repeat(earned);
- adventureQuestion.textContent="";adventureTopic.textContent="Mission complete";adventureFeedback.textContent="";
- adventureOptions.innerHTML=`<div class="adventure-result"><div class="result-emoji">${adventureScore===total?"🏆":"🎉"}</div><h3>${stars}</h3><p>You answered <strong>${adventureScore} out of ${total}</strong> correctly!</p><p>${adventureScore===total?"Amazing explorer! You mastered every clue.":"Great effort! Every mission helps your brain grow."}</p><button class="primary-button" id="replayAdventure" style="width:100%;margin-top:12px">Play again</button></div>`;
- document.getElementById("replayAdventure").addEventListener("click",()=>{adventureIndex=0;adventureScore=0;renderAdventureMission();});
-}
-function closeAdventure(){adventureModal.classList.remove("open");}
-document.querySelectorAll("[data-adventure]").forEach(button=>button.addEventListener("click",()=>openAdventure(button.dataset.adventure)));
-document.getElementById("closeAdventure").addEventListener("click",closeAdventure);
-adventureModal.addEventListener("click",event=>{if(event.target===adventureModal)closeAdventure();});
-
-/* Save age and language preferences locally; no learner account or server is used. */
-const learnerAge=document.getElementById("learnerAge");
-const learningLanguage=document.getElementById("learningLanguage");
-try{
- learnerAge.value=localStorage.getItem("studyfun-learner-age")||"";
- learningLanguage.value=localStorage.getItem("studyfun-language")||"en";
-}catch(error){}
-learnerAge.addEventListener("change",()=>{try{localStorage.setItem("studyfun-learner-age",learnerAge.value);}catch(error){}});
-learningLanguage.addEventListener("change",()=>{try{localStorage.setItem("studyfun-language",learningLanguage.value);}catch(error){}});
-updateProgressDisplay();
-
-
-/* Friendly character reactions: the learning crew is interactive, not decorative. */
-const mascotMessages={
- fox:"Hi, explorer! I'm Zuri. Let's solve something clever!",
- lion:"Roar-some work starts with courage! I'm Leo. You can do it!",
- panda:"Hey friend! I'm Pippa. Every little step is a big win!"
-};
-document.querySelectorAll("[data-mascot]").forEach(character=>{
- character.addEventListener("click",()=>{
-  document.querySelectorAll("[data-mascot]").forEach(item=>item.setAttribute("aria-pressed",String(item===character)));
-  const speech=document.getElementById("mascotSpeech");
-  speech.textContent=mascotMessages[character.dataset.mascot]||"Let's learn and play!";
-  speech.classList.remove("mascot-speech");void speech.offsetWidth;speech.classList.add("mascot-speech");
- });
-});
-
-document.querySelectorAll("[data-quickgame]").forEach(button=>button.addEventListener("click",openQuiz));
-
-
-/* Extended learning journeys: 12 missions per world, grouped into 3 stages. */
-adventureSets.pirate.missions.push(
- {topic:"Multiplication cave",q:"There are 4 rows of 6 treasure coins. How many coins are there?",options:["20","24","28"],answer:1,explain:"4 groups of 6 make 24."},
- {topic:"Fractions",q:"You split a pizza into 4 equal slices and eat 1. What fraction did you eat?",options:["One quarter","One half","Three quarters"],answer:0,explain:"One of four equal parts is one quarter."},
- {topic:"Money maths",q:"A map costs R18 and a compass costs R12. What is the total?",options:["R28","R30","R32"],answer:1,explain:"R18 + R12 = R30."},
- {topic:"Direction challenge",q:"You face north and turn right. Which direction are you facing?",options:["West","East","South"],answer:1,explain:"A right turn from north points east."},
- {topic:"Division",q:"24 gold coins are shared equally by 4 pirates. How many does each get?",options:["5","6","8"],answer:1,explain:"24 ÷ 4 = 6."},
- {topic:"Word problem",q:"The crew has 35 supplies and uses 9. How many remain?",options:["24","26","27"],answer:1,explain:"35 − 9 = 26 supplies remain."},
- {topic:"Final treasure code",q:"Solve the code: (5 × 3) + 7.",options:["20","22","25"],answer:1,explain:"5 × 3 = 15, then 15 + 7 = 22."}
-);
-adventureSets.space.missions.push(
- {topic:"Planet facts",q:"Which planet is closest to the Sun?",options:["Mercury","Neptune","Earth"],answer:0,explain:"Mercury is the closest planet to the Sun."},
- {topic:"Moon phases",q:"What do we call the Moon when its whole face looks bright?",options:["New Moon","Full Moon","Half Moon"],answer:1,explain:"A full Moon appears as a bright round disc."},
- {topic:"Space maths",q:"A rocket travels 120 km in one hour. How far in 3 hours at the same speed?",options:["240 km","360 km","420 km"],answer:1,explain:"120 × 3 = 360 km."},
- {topic:"Earth science",q:"What causes day and night on Earth?",options:["Earth spinning","The Moon spinning","Clouds moving"],answer:0,explain:"Earth rotates once about every 24 hours."},
- {topic:"Continents",q:"Which is the largest continent?",options:["Africa","Asia","Europe"],answer:1,explain:"Asia is the largest continent by area."},
- {topic:"Weather",q:"Which instrument measures temperature?",options:["Thermometer","Ruler","Compass"],answer:0,explain:"A thermometer measures how hot or cold something is."},
- {topic:"Final space mission",q:"An astronaut sees 8 stars in each of 7 groups. How many stars?",options:["54","56","64"],answer:1,explain:"8 × 7 = 56 stars."}
-);
-adventureSets.superhero.missions.push(
- {topic:"Confidence power",q:"You find a task difficult. What is a helpful thought?",options:["I can learn step by step","I must be perfect","I should stop trying"],answer:0,explain:"A growth mindset reminds us that skills improve with practice."},
- {topic:"Healthy choices",q:"Which habit helps your body and brain?",options:["Getting enough sleep","Skipping breakfast every day","Never taking breaks"],answer:0,explain:"Sleep helps your body rest and your brain learn."},
- {topic:"Friendship",q:"A friend tells you a problem. What should you do first?",options:["Listen kindly","Interrupt them","Tell everyone"],answer:0,explain:"Listening shows care and respect."},
- {topic:"Courage",q:"You see someone being treated unfairly. What is a safe response?",options:["Join in","Get help from a trusted adult","Ignore danger"],answer:1,explain:"A trusted adult can help keep everyone safe."},
- {topic:"Goal setting",q:"Which is the best first step towards a big goal?",options:["Make a small plan","Wait and hope","Try to do everything at once"],answer:0,explain:"Small steps make big goals easier to reach."},
- {topic:"Team challenge",q:"Your team disagrees. What helps you decide fairly?",options:["Take turns explaining ideas","Let one person decide always","Stop listening"],answer:0,explain:"Respectful discussion helps teams find solutions."},
- {topic:"Hero finale",q:"What makes someone a real everyday hero?",options:["Helping others and making thoughtful choices","Being better than everyone","Never making mistakes"],answer:0,explain:"Kindness, courage and responsibility are everyday superpowers."},
- {topic:"Resilience",q:"After a disappointing result, what can you do?",options:["Review and practise","Give up forever","Blame someone"],answer:0,explain:"Reflecting and practising helps you improve."},
- {topic:"Self-belief",q:"Which sentence shows positive self-talk?",options:["I cannot learn this","I am learning and getting better","Everyone else is smarter"],answer:1,explain:"Positive self-talk encourages effort and confidence."}
-);
-adventureSets.ocean.missions.push(
- {topic:"Ocean food chains",q:"Which tiny organisms are an important food source for many sea animals?",options:["Plankton","Pebbles","Plastic"],answer:0,explain:"Plankton supports many ocean food webs."},
- {topic:"Marine mammals",q:"How do dolphins breathe?",options:["Through lungs at the surface","Through fish gills","Through their tails"],answer:0,explain:"Dolphins are mammals and breathe air through a blowhole."},
- {topic:"Ocean zones",q:"Which ocean area receives the most sunlight?",options:["Sunlit zone near the surface","Deep ocean floor","Underwater caves"],answer:0,explain:"Sunlight reaches the upper ocean zone."},
- {topic:"Protect sea life",q:"Why are reusable water bottles helpful?",options:["They can reduce single-use plastic","They make more litter","They pollute rivers"],answer:0,explain:"Reusable bottles help reduce disposable plastic waste."},
- {topic:"Coastal habitats",q:"Which habitat can protect coastlines and provide homes for fish?",options:["Mangrove forest","Car park","Shopping centre"],answer:0,explain:"Mangroves shelter wildlife and help protect shorelines."},
- {topic:"Water cycle",q:"What is evaporation?",options:["Liquid water changing into vapour","Ice turning into rock","Rain falling from clouds"],answer:0,explain:"Heat changes liquid water into water vapour."},
- {topic:"Ocean maths",q:"A diver sees 9 fish, then 8 more. How many fish?",options:["16","17","18"],answer:1,explain:"9 + 8 = 17 fish."},
- {topic:"Sea turtle safety",q:"What should you do if you see a nesting sea turtle?",options:["Keep your distance and tell an adult","Touch the eggs","Shine a bright light at it"],answer:0,explain:"Wild animals need space; follow local conservation guidance."},
- {topic:"Ocean finale",q:"Which action best protects ocean animals?",options:["Keep rubbish out of drains and waterways","Leave fishing line on the beach","Pour chemicals into storm drains"],answer:0,explain:"Preventing pollution protects ocean habitats."}
-);
-adventureSets.robot.missions.push(
- {topic:"Algorithms",q:"An algorithm is...",options:["A clear set of steps to solve a problem","A type of screen","A computer snack"],answer:0,explain:"Algorithms are ordered instructions for completing tasks."},
- {topic:"Debugging",q:"What does debugging mean?",options:["Finding and fixing mistakes in code","Turning off every computer","Drawing a robot"],answer:0,explain:"Debugging helps a program work as intended."},
- {topic:"Patterns",q:"What comes next: circle, square, circle, square, ...?",options:["Triangle","Circle","Star"],answer:1,explain:"The pattern alternates circle, square."},
- {topic:"Inputs and outputs",q:"A keyboard is mainly used to...",options:["Enter information","Print paper","Play sound"],answer:0,explain:"A keyboard is an input device."},
- {topic:"Online safety",q:"A stranger online asks for your home address. What should you do?",options:["Keep it private and tell a trusted adult","Send it quickly","Post it publicly"],answer:0,explain:"Never share private information with strangers online."},
- {topic:"Machines",q:"Which simple machine is a ramp?",options:["Inclined plane","Pulley","Wheel and axle"],answer:0,explain:"A ramp is an inclined plane that makes moving objects easier."},
- {topic:"Coding logic",q:"If a robot repeats an instruction 4 times, this is called a...",options:["Loop","Battery","Wallpaper"],answer:0,explain:"A loop repeats a set of instructions."},
- {topic:"Technology maths",q:"A robot has 3 wheels. How many wheels do 5 robots have?",options:["8","15","20"],answer:1,explain:"3 × 5 = 15 wheels."},
- {topic:"Robot finale",q:"What should you do before trusting information from a website?",options:["Check it with a trusted source or adult","Believe every headline","Share it immediately"],answer:0,explain:"Checking information helps you spot mistakes and misinformation."}
-);
-adventureSets.nature.missions.push(
- {topic:"Habitats",q:"What is a habitat?",options:["A place where an organism lives","A type of weather","A kind of rock"],answer:0,explain:"A habitat provides the conditions living things need."},
- {topic:"Food chains",q:"Which living thing usually starts a food chain by making its own food?",options:["A green plant","A lion","A mushroom"],answer:0,explain:"Plants use sunlight to make food."},
- {topic:"Weather and climate",q:"Which tool measures rainfall?",options:["Rain gauge","Thermometer","Compass"],answer:0,explain:"A rain gauge collects and measures rainfall."},
- {topic:"Animal adaptations",q:"Why does a giraffe have a long neck?",options:["It can reach leaves high in trees","It can breathe underwater","It can fly"],answer:0,explain:"A long neck helps giraffes reach food in tall trees."},
- {topic:"Reduce and reuse",q:"Which is an example of reusing?",options:["Using a jar again for storage","Throwing every jar away","Buying a new jar each day"],answer:0,explain:"Reusing an item gives it another purpose."},
- {topic:"Water conservation",q:"Which action saves water?",options:["Turn off the tap while brushing teeth","Leave taps running","Wash one item at a time under a running tap"],answer:0,explain:"Turning off taps when not needed saves water."},
- {topic:"South African wildlife",q:"Which animal is one of Africa's Big Five?",options:["Elephant","Penguin","Dolphin"],answer:0,explain:"The elephant is one of the Big Five."},
- {topic:"Plant science",q:"What is the process called when plants make food using sunlight?",options:["Photosynthesis","Evaporation","Digestion"],answer:0,explain:"Photosynthesis uses light energy to make sugars."},
- {topic:"Nature finale",q:"A habitat is damaged. Which action can help wildlife?",options:["Restore native plants and protect the area","Leave more litter","Remove all trees"],answer:0,explain:"Healthy native habitats support local wildlife."}
-);
-/* Show stage, mission count and a clear sense of progress throughout each journey. */
-const originalRenderAdventureMission=renderAdventureMission;
-renderAdventureMission=function(){
- originalRenderAdventureMission();
- const stage=Math.floor(adventureIndex/4)+1;
- const stageNames=["Learn","Practise","Master"];
- adventureTopic.textContent=stageNames[stage-1]+" • Stage "+stage+" of 3 • Mission "+(adventureIndex+1)+" of "+activeAdventure.missions.length;
- adventureIntro.textContent=activeAdventure.intro+" Keep going — each stage unlocks a tougher challenge!";
-};
-
+let state=loadState(),activeWorld=null,activeMission=0,session={correct:0,answers:0,world:"",stage:0};
+function loadState(){try{return Object.assign({stars:0,coins:0,completed:{},best:{},badges:[],streak:0,lastDay:"",language:"English",player:"Explorer",age:"all",lastWorld:"math",lastMission:0,dailyDay:""},JSON.parse(localStorage.getItem("studyfun-v2")||"{}"));}catch(e){return {stars:0,coins:0,completed:{},best:{},badges:[],streak:0,lastDay:"",language:"English",player:"Explorer",age:"all",lastWorld:"math",lastMission:0,dailyDay:""};}}
+function save(){localStorage.setItem("studyfun-v2",JSON.stringify(state));renderStats();}
+function renderStats(){ $("totalStars").textContent=state.stars;$("totalCoins").textContent=state.coins;$("completedCount").textContent=Object.keys(state.completed).length;$("streakCount").textContent=state.streak;const n=Object.keys(state.completed).length;$("overallProgress").style.width=Math.min(100,n/18*100)+"%";$("progressLabel").textContent=n? n+" adventures completed — keep shining!":"Your story starts today!";}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2400);}
+function openModal(id){$(id).classList.add("open");$(id).setAttribute("aria-hidden","false");document.body.style.overflow="hidden";}
+function closeModal(id){$(id).classList.remove("open");$(id).setAttribute("aria-hidden","true");if(!document.querySelector(".modal-backdrop.open"))document.body.style.overflow="";}
+function worldProgress(id){return state.completed[id]||0;}
+function openWorld(id){const w=WORLDS[id];if(!w)return;activeWorld=id;const done=worldProgress(id);$("modalContent").innerHTML='<div class="modal-world-head"><div class="modal-world-icon" style="--world-tint:'+w.tint+'">'+w.emoji+'</div><div><div class="activity-kicker">'+w.tag+'</div><h2 id="modalTitle">'+w.name+'</h2><p>'+done+' of 15 missions completed • '+(state.best[id]||0)+' best stars</p></div></div><div class="lesson-box"><h3>📖 First, a little discovery</h3><p>'+w.lesson+'</p></div><h3>Choose your adventure stage</h3><div class="stage-list">'+w.stages.map((s,i)=>'<div class="stage-card"><div class="stage-emoji">'+["🗺️","⚡","🏆"][i]+'</div><div class="stage-meta">STAGE '+(i+1)+' • '+(i===0?"STARTER":i===1?"BUILDER":"CHAMPION")+'</div><h3>'+s+'</h3><p>'+(i===0?"Build your skills with the first five missions.":i===1?"Use what you learned in the next five.":"Take on the final five mastery missions.")+'</p><button data-stage="'+i+'" '+(i>0&&done<i*5?"disabled":"")+'>'+(done>=(i+1)*5?"Replay stage":i>0&&done<i*5?"🔒 Complete earlier stage":"Start stage ➜")+'</button></div>').join("")+'</div>';$("modalContent").querySelectorAll("[data-stage]").forEach(b=>b.addEventListener("click",()=>startStage(id,Number(b.dataset.stage))));openModal("worldModal");}
+function startStage(id,stage){closeModal("worldModal");activeWorld=id;session={correct:0,answers:0,world:id,stage:stage};activeMission=stage*5;state.lastWorld=id;state.lastMission=activeMission;save();showMission();}
+function showMission(){const w=WORLDS[activeWorld],m=w.missions[activeMission];if(!m){finishStage();return;}const local=activeMission%5;const kind=activeMission%4;let prompt="",instruction="",control="";
+if(kind===1){prompt='<input class="answer-input" id="typedAnswer" autocomplete="off" placeholder="Type your answer here…" aria-label="Your answer">';instruction="Type your answer, then check it. You can do it!";}
+else if(kind===2){prompt='<div class="activity-options"><button class="answer-option" data-answer="True">True ✓</button><button class="answer-option" data-answer="False">False ✕</button></div>';instruction="Think carefully. Is this statement true or false?";}
+else{prompt='<div class="activity-options">'+m[2].map((o,i)=>'<button class="answer-option" data-answer="'+escapeAttr(o)+'">'+String.fromCharCode(65+i)+'. '+o+'</button>').join("")+'</div>';instruction=kind===3?"Choose the best solution to this challenge.":"Choose the correct answer."; }
+let question=m[0],answer=m[1];if(kind===2){question="True or false: "+m[0];answer=m[1];}
+if(kind===3)question="CHALLENGE: "+m[0];
+$("activityContent").innerHTML='<div class="activity-kicker">'+w.emoji+' '+w.name.toUpperCase()+' • STAGE '+(session.stage+1)+'</div><div class="modal-progress"><i style="width:'+(activeMission/15*100)+'%"></i></div><div class="mission-progress">MISSION '+(activeMission+1)+' OF 15 <span style="float:right">⭐ '+session.correct+' earned this stage</span></div><h2 class="activity-title" id="activityTitle">'+question+'</h2><p class="activity-instruction">'+instruction+'</p><div id="answerArea">'+prompt+'</div><div id="feedbackArea"></div><div class="activity-footer"><button class="action-submit" id="checkAnswer">Check answer ✓</button></div>';$("activityClose").onclick=()=>{closeModal("activityModal");toast("Your progress is saved. Come back soon!");};$("activityContent").querySelectorAll("[data-answer]").forEach(b=>b.addEventListener("click",()=>{if(b.disabled)return;$("activityContent").querySelectorAll("[data-answer]").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");b.dataset.chosen="true";}));$("checkAnswer").addEventListener("click",checkAnswer);if($("typedAnswer"))$("typedAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")checkAnswer();});openModal("activityModal");}
+function escapeAttr(s){return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function checkAnswer(){const m=WORLDS[activeWorld].missions[activeMission],kind=activeMission%4;let given="";if(kind===1){given=$("typedAnswer").value.trim();if(!given){toast("Type an answer first!");return;}}else{const b=$("activityContent").querySelector("[data-chosen=true]");if(!b){toast("Choose an answer first!");return;}given=b.dataset.answer;}
+const norm=s=>String(s).trim().toLowerCase().replace(/\s+/g,"");const correct=norm(given)===norm(m[1]);const area=$("feedbackArea");$("activityContent").querySelectorAll("[data-answer]").forEach(b=>{b.disabled=true;if(norm(b.dataset.answer)===norm(m[1]))b.classList.add("correct");else if(b.dataset.chosen)b.classList.add("incorrect");});if($("typedAnswer"))$("typedAnswer").disabled=true;$("checkAnswer").disabled=true;session.answers++;if(correct){session.correct++;state.coins+=5;area.innerHTML='<div class="feedback good">✨ Brilliant! '+m[3]+' <b>+5 coins</b></div>';}else{area.innerHTML='<div class="feedback try">💛 Good try! The answer is <b>'+m[1]+'</b>. '+m[3]+' Keep learning — every try makes you stronger.</div>';}
+const next=document.createElement("button");next.className="next-button";next.textContent=activeMission%5===4?"See stage results ➜":"Next mission ➜";next.addEventListener("click",()=>{activeMission++;state.lastMission=activeMission;save();if(activeMission%5===0)finishStage();else showMission();});$("activityContent").querySelector(".activity-footer").appendChild(next);save();}
+function finishStage(){closeModal("activityModal");const id=activeWorld,stage=session.stage,stars=session.correct>=5?3:session.correct>=3?2:1,bonus=stars*10;state.stars+=stars;state.coins+=bonus;const old=state.completed[id]||0;state.completed[id]=Math.max(old,(stage+1)*5);state.best[id]=Math.max(state.best[id]||0,stars);if(state.completed[id]>=15&&!state.badges.includes(id)){state.badges.push(id);state.coins+=50;}save();$("modalContent").innerHTML='<div class="result-screen"><div class="result-hero">'+(stars===3?"🏆":stars===2?"🌟":"💪")+'</div><div class="activity-kicker">STAGE '+(stage+1)+' COMPLETE</div><h2>'+(stars===3?"Superstar performance!":stars===2?"Fantastic effort!":"You kept going!")+'</h2><p>You completed '+session.answers+' missions and answered '+session.correct+' correctly. Every attempt helps your brain grow.</p><div class="result-score"><span>⭐ '+stars+' stars</span><span>🪙 +'+bonus+' coins</span></div>'+(state.completed[id]>=15?'<p>🎉 You mastered '+WORLDS[id].name+'! A world badge is yours.</p>':'<p>Keep going to unlock the next stage of your adventure.</p>')+'<button id="resultContinue">Continue exploring</button></div>';$("resultContinue").addEventListener("click",()=>{closeModal("worldModal");openWorld(id);});openModal("worldModal");}
+function playDaily(){const today=new Date().toISOString().slice(0,10);const dayIndex=Math.floor(Date.now()/86400000)%15;const ids=Object.keys(WORLDS),id=ids[dayIndex%ids.length];activeWorld=id;session={correct:0,answers:0,world:id,stage:0};activeMission=dayIndex;state.dailyDay=today;save();showMission();}
+function showParent(){const total=Object.keys(state.completed).length;$("parentContent").innerHTML='<div class="activity-kicker">GROWN-UP CORNER</div><h2 id="parentTitle">Your learner’s progress</h2><p style="color:#827d97;font-size:12px;line-height:1.7">Progress is saved only in this browser on this device. No account is required.</p><div class="parent-grid"><div class="parent-stat"><b>'+state.stars+'</b><small>Total stars</small></div><div class="parent-stat"><b>'+state.coins+'</b><small>Fun coins</small></div><div class="parent-stat"><b>'+total+'</b><small>Stages completed</small></div><div class="parent-stat"><b>'+state.streak+'</b><small>Day streak</small></div></div><h3>Language preference</h3><p style="font-size:11px;color:#88839b">This sets your preferred language. The learning content is currently in English; other translations are not yet available.</p><select class="language-select" id="languageChoice">'+LANGUAGES.map(l=>'<option '+(state.language===l?"selected":"")+'>'+l+'</option>').join("")+'</select><h3>Badges earned</h3><div class="badge-list">'+(state.badges.length?state.badges.map(id=>'<span class="badge-chip">'+WORLDS[id].emoji+' '+WORLDS[id].name+'</span>').join(""):'<span style="font-size:11px;color:#999">Complete all 15 missions in a world to earn its badge.</span>')+'</div><button class="action-submit" id="saveLanguage">Save preference</button><button class="secondary-button" id="resetProgress" style="margin-top:12px">Reset progress on this device</button>';$("languageChoice").addEventListener("change",e=>state.language=e.target.value);$("saveLanguage").addEventListener("click",()=>{save();toast("Language preference saved.");});$("resetProgress").addEventListener("click",()=>{if(confirm("Reset all StudyFun progress saved on this device?")){localStorage.removeItem("studyfun-v2");state=loadState();save();showParent();toast("Progress reset.");}});openModal("parentModal");}
+$("worldGrid").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openWorld(b.dataset.open);});$("worldModal").addEventListener("click",e=>{if(e.target=== $("worldModal")||e.target.closest("[data-close]"))closeModal("worldModal");});$("parentModal").addEventListener("click",e=>{if(e.target===$("parentModal")||e.target.closest("[data-close]"))closeModal("parentModal");});$("parentOpen").addEventListener("click",showParent);$("profileOpen").addEventListener("click",showParent);$("dailyBtn").addEventListener("click",playDaily);$("continueBtn").addEventListener("click",()=>openWorld(state.lastWorld||"math"));$("ageSelect").addEventListener("change",e=>{state.age=e.target.value;document.querySelectorAll(".world-card").forEach(c=>c.style.display="");save();});document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal-backdrop.open").forEach(m=>closeModal(m.id));});renderStats();
+})();
