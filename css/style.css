@@ -404,3 +404,42 @@ h1 .highlight{color:#7a35ed}
 .category-card:nth-child(4),.game-card:nth-child(4){animation-delay:.24s}
 .game-card:nth-child(5){animation-delay:.12s}.game-card:nth-child(6){animation-delay:.2s}
 @media(prefers-reduced-motion:reduce){.category-card,.game-card{animation:none!important}}
+
+
+/* Longer adventure journeys: clear stage feedback and lively learning moments. */
+.adventure-modal .adventure-topic{
+  background:linear-gradient(100deg,#fff0a8,#e9dcff);
+  color:#5124c9;border:1px solid #d8c4ff;
+  padding:8px 13px;font-size:12px;letter-spacing:.2px;
+}
+.adventure-modal #adventureQuestion{
+  font-size:clamp(20px,3vw,25px);line-height:1.35;
+  margin:18px 0 14px;animation:studyfun-question-in .35s ease both;
+}
+.adventure-modal .quiz-option{
+  min-height:58px;border:2px solid #e8ddff;border-radius:16px;
+  background:linear-gradient(110deg,#fff,#fbf8ff);
+  box-shadow:0 4px 0 #eee6ff;transition:transform .18s,border-color .18s,background .18s;
+}
+.adventure-modal .quiz-option:hover{
+  transform:translateY(-3px) scale(1.01);border-color:#8c5aff;
+  background:#f4edff;box-shadow:0 7px 0 #e1d2ff;
+}
+.adventure-modal .quiz-option.correct{
+  background:linear-gradient(110deg,#d8ffe9,#baf5d4);border-color:#39c77c;
+  box-shadow:0 4px 0 #8bd9ad;
+}
+.adventure-modal .quiz-option.wrong{
+  background:linear-gradient(110deg,#ffe4e8,#ffd1d9);border-color:#ff7183;
+  box-shadow:0 4px 0 #f3a4b0;
+}
+.adventure-feedback{line-height:1.5;padding:8px 2px;animation:studyfun-feedback-in .3s ease both}
+.adventure-result{animation:studyfun-result-pop .45s cubic-bezier(.2,.8,.2,1) both}
+.adventure-result .result-emoji{display:inline-block;animation:studyfun-celebrate 1.2s ease-in-out infinite}
+@keyframes studyfun-question-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes studyfun-feedback-in{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+@keyframes studyfun-result-pop{0%{opacity:0;transform:scale(.88)}75%{transform:scale(1.035)}100%{opacity:1;transform:scale(1)}}
+@keyframes studyfun-celebrate{0%,100%{transform:rotate(-7deg) scale(1)}50%{transform:rotate(8deg) scale(1.14)}}
+@media(prefers-reduced-motion:reduce){
+ .adventure-modal #adventureQuestion,.adventure-feedback,.adventure-result,.adventure-result .result-emoji{animation:none!important}
+}
